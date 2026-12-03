@@ -1,8 +1,8 @@
 <!-- NomeDoApp = "Hidratação Venosa Neonatal" -->
-<!-- VersionName = "1.15.11.23" -->
-<!-- VersionCode = "263271919" -->
-<!-- AndroidVersionName = "1.15.11.23" -->
-<!-- AndroidVersionCode = "263271919"; Timestamp = "2026-11-08T00:33:50-03:00" -->
+<!-- VersionName = "1.15.11.26" -->
+<!-- VersionCode = "263301326" -->
+<!-- AndroidVersionName = "1.15.11.26" -->
+<!-- AndroidVersionCode = "263301326"; Timestamp = "2026-11-08T00:33:50-03:00" -->
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -761,55 +761,93 @@ body { font-family:Arial,Helvetica,sans-serif; }
 }
 #secaoMistura .prontuario-actions { grid-template-columns:minmax(0,1fr) 48px; }
 #secaoMistura .prontuario-actions .hvneo-up-arrow { width:48px; min-width:48px; }
+/* E/P autorizados: peso obrigatório vazio, geometria local e cabeçalho. */
+#privacyPolicyLink,#termsPolicyLink { min-height:44px; }
+.campo input:focus,.campo select:focus,#secaoParametros input[name="peso"]:placeholder-shown:focus {
+ border-color:#2563A8;box-shadow:0 0 0 2px #DBEAFE;
+}
+.campo input:focus-visible,.campo select:focus-visible {outline:3px solid #2563A8;outline-offset:2px;}
+.campo input[aria-invalid="true"],.campo select[aria-invalid="true"],#secaoParametros input[name="peso"][aria-invalid="true"] {
+ background:#FFF8F8;border-color:#FCA5A5;box-shadow:0 0 0 4px rgba(153,27,27,.08);
+}
+#secaoParametros input[name="peso"][aria-invalid="true"]:focus {border-color:#FCA5A5;box-shadow:0 0 0 4px rgba(153,27,27,.08);}
+
+#secaoParametros input[name="peso"]:placeholder-shown,
+#secaoParametros input[name="peso"]:placeholder-shown:focus {
+  background-color:#FEF9C3; border-color:#FDE047;
+}
+#secaoParametros input[name="peso"]:placeholder-shown:focus {border-color:#2563A8;}
+#secaoParametros input[name="peso"][aria-invalid="true"]:placeholder-shown {background:#FFF8F8;border-color:#FCA5A5;}
+
+#sectionHero p { margin:12px auto 0; }
+.standard-top-actions.header-controls { max-width:980px; margin-left:auto; margin-right:auto; }
+#secaoParametros .grid-2 > .campo, #secaoMistura .grid-2 > .campo { min-width:0; }
+#secaoParametros select[name="etapas"], #secaoMistura select[name="etapas2"] { min-width:0; }
+#secaoMistura .campo-inline:has(select[name="concsodio"]) {
+  display:grid; grid-template-columns:minmax(66px,30%) minmax(0,1fr); gap:4px;
+}
+#secaoMistura select[name="concsodio"], #secaoMistura input[name="sodiototal"] { min-width:0; width:100%; padding-left:4px; padding-right:4px; }
+@media(max-width:412px) {
+  #secaoParametros select[name="etapas"], #secaoMistura select[name="etapas2"] { padding-left:3px; padding-right:2px; font-size:.85rem; }
+}
+@media(max-width:370px) {
+  #secaoMistura .campo-inline:has(select[name="concsodio"]) { grid-template-columns:minmax(0,1fr); }
+  #secaoMistura select[name="concsodio"], #secaoMistura input[name="sodiototal"] { padding-left:8px; padding-right:8px; }
+  #secaoParametros select[name="etapas"], #secaoMistura select[name="etapas2"] { font-size:.78rem; }
+}
+
+/* M06.4.1 — seletor acima do hero, alinhado à largura útil. */
+.language-flags{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 auto 8px;max-width:980px}
+.language-flags button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:2px solid transparent;border-radius:50%;background:transparent;box-sizing:border-box;cursor:pointer;flex:0 0 44px}
+.language-flags button[aria-pressed="true"]{border-color:#2563A8}
+.language-flags button:focus-visible{outline:2px solid #2563A8;outline-offset:2px}
+.language-flags svg{display:block;width:28px;height:auto;flex:none}
 </style>
-<script id="android-i18n-catalog" type="application/json">{"pt-BR":{"static_001":"Cálculo de Hidratação Venosa","static_002":"Erro de validação","static_003":"Hidratação Venosa Neonatal","static_004":"Preparo por etapas de Hidratação Venosa Neonatal com mistura de soluções e cálculo da Taxa de Infusão de Glicose","static_005":"Limpar dados","static_006":"Sair","static_007":"Português","static_008":"English","static_009":"ⓘ Dados recuperados","static_010":"Dados anteriores foram recuperados. Confirme as informações antes de utilizar os resultados.","static_011":"Parâmetros de Entrada","static_012":"Peso de cálculo","static_013":"kg","static_014":"Número de Etapas","static_015":"1    (24/24 h)","static_016":"2    (12/12 h)","static_017":"3    (08/08 h)","static_018":"4    (06/06 h)","static_019":"6    (04/04 h)","static_020":"8    (03/03 h)","static_021":"12    (02/02 h)","static_022":"etapas/dia","static_023":"Taxa hídrica","static_024":"ml/kg/dia","static_025":"Sódio","static_026":"mEq/kg/dia","static_027":"Potássio","static_028":"mEq/kg/dia","static_029":"Cálcio","static_030":"mg/kg/dia de gluconato de cálcio 10%","static_031":"Calcular","static_032":"Limpar","attribute_001":"Voltar ao início","attribute_002":"Voltar ao início","static_033":"Mistura de Soluções Glicosadas","static_034":"Volume por Etapa","static_035":"ml","static_036":"Concentração desejada","static_037":"% glicose","static_038":"Primeiro Soro (menor)","static_039":"0% (Água destilada)","static_040":"% glicose","static_041":"Volume do 1º soro","static_042":"ml","static_043":"Segundo Soro (maior)","static_044":"0% (Água destilada)","static_045":"% glicose","static_046":"Volume do 2º soro","static_047":"ml","static_048":"T.I.G.","static_049":"mg/kg/minuto","static_050":"Calcular","attribute_003":"Voltar ao início","attribute_004":"Voltar ao início","static_051":"Prescrição por Etapa","static_052":"Volume base glicosado por etapa","static_053":"ml","static_054":"NaCl 20%","static_055":"ml","static_056":"KCl 10%","static_057":"ml","static_058":"Gluc. de Cálcio 10%","static_059":"ml","static_060":"Volume total da etapa","static_061":"ml","static_062":"Velocidade de infusão","static_063":"ml/hora","static_064":"Tempo por etapa","static_065":"horas","static_066":"Volume nas 24h","static_067":"ml","static_068":"Taxa hídrica total","static_069":"ml/kg/dia","static_070":"Peso de cálculo","static_071":"kg","static_072":"Número de Etapas","static_073":"1    (24/24 h)","static_074":"2    (12/12 h)","static_075":"3    (08/08 h)","static_076":"4    (06/06 h)","static_077":"6    (04/04 h)","static_078":"8    (03/03 h)","static_079":"12    (02/02 h)","static_080":"etapas/dia","static_081":"Osmolaridade estimada","static_082":"mOsm/L","static_083":"Calcular","attribute_005":"Voltar ao início","attribute_006":"Voltar ao início","static_084":"Prescrição","attribute_007":"A prescrição da hidratação será montada automaticamente conforme os cálculos atuais.","static_085":"Gerar","static_086":"Copiar","attribute_008":"Voltar ao início","attribute_009":"Voltar ao início","static_087":"Referências","static_088":"TRISSEL, L. A.","static_089":"Handbook on Injectable Drugs","static_090":". 18. ed. Bethesda: American Society of Health-System Pharmacists, 2015.","static_091":"Aviso Legal e Isenção de Responsabilidade","static_092":"Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","static_093":"Política de Privacidade","static_094":"Termos de Serviço","static_095":"Desenvolvido por Adão L. L. Couto","attribute_010":"Voltar ao início","attribute_011":"Voltar ao início","dynamic_unexpected_error":"Ocorreu um erro inesperado.","dynamic_prescription_updated":"Prescrição atualizada.","dynamic_awaiting_calculation":"Aguardando cálculo.","dynamic_copied":"✓ Copiado","dynamic_copy_manually":"Selecione o texto e copie manualmente.","dynamic_text_cleared":"Texto limpo.","dynamic_automatic_calculation":"Calculado automaticamente.","dynamic_clinical_alert_title":"ALERTAS CLÍNICOS","dynamic_mix_adjustment_title":"AJUSTE AUTOMÁTICO DA MISTURA","dynamic_browser_close":"O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.","role_title_campo_editavel_de_entrada_direta":"Campo editável de entrada direta.","role_title_campo_editavel_para_recalculo_inverso_d":"Campo editável para recálculo inverso da prescrição.","role_title_campo_editavel_com_calculo_reverso":"Campo editável com cálculo reverso.","role_title_campo_apenas_de_exibicao_automatica":"Campo apenas de exibição automática.","applyminimumoperationalmixvolume_1_soro":"1º soro","applyminimumoperationalmixvolume_2_soro":"2º soro","mix_conjunction_e":" e ","formatosmolarityminimumvolumetext_mantendo_a_mesma_concentracao_de_glicos":" Mantendo a mesma concentração de glicose desejada, não há volume total finito capaz de reduzir a osmolaridade estimada até {0} mOsm/L; seria necessário reduzir a concentração de glicose e/ou a carga de solutos.","formatosmolarityminimumvolumetext_nao_foi_possivel_estimar_com_seguranca":" Não foi possível estimar com segurança o volume mínimo apenas a partir da osmolaridade calculada.","osmolaridade_contexto_yes_mantendo_a_mesma_concentracao_de_glicos":" Mantendo a mesma concentração de glicose desejada e as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos ","osmolaridade_contexto_no_mantendo_as_mesmas_cargas_de_eletrolito":" Mantendo as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos ","osmolaridade_contexto_yes_glicose_nacl_kcl_ou_gluconato_de_calcio":"glicose, NaCl, KCl ou gluconato de cálcio","osmolaridade_contexto_no_nacl_kcl_ou_gluconato_de_calcio":"NaCl, KCl ou gluconato de cálcio","formatosmolarityminimumvolumetext_option_yes_equivalente_a_x_ml_kg_dia_de_":", equivalente a {0} mL/kg/dia de volume hídrico total","formatosmolarityminimumvolumetext_xx_ml_por_etapax_para_atingir_essa_refe":"{0}{1} mL por etapa{2}, para atingir essa referência. Esse valor é uma estimativa físico-química e não corresponde ao volume de {3}.","electrolyteosmolarityalert_modo_precisao_ativado_para_peso_1_5_kg":"Modo precisão ativado para peso \u003c 1,5 kg: os volumes de NaCl, KCl e gluconato de cálcio são exibidos com 2 casas decimais para reduzir erro proporcional por arredondamento. O volume base glicosado por etapa permanece com 1 casa decimal.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume_":", equivalente a {0} mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_potassio_elevado_concentracao_final_est":"Potássio elevado: concentração final estimada de {0} mEq/L, acima da referência conservadora de {1} mEq/L. Para diluir a dose de potássio prescrita até 40 mEq/L, o volume total da solução precisaria ser de pelo menos {2} mL por etapa{3} Esse valor não corresponde ao volume de KCl. Revisar dose de K, volume final, número de etapas, velocidade de infusão, monitorização, via de infusão e protocolo institucional.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__2":", equivalente a {0} mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_sodio_elevado_concentracao_final_estima":"Sódio elevado: concentração final estimada de {0} mEq/L, acima da referência isotônica de {1} mEq/L. Para diluir a carga de sódio prescrita até a referência isotônica de 154 mEq/L, o volume total da solução precisaria ser de pelo menos {2} mL por etapa{3} Esse valor não corresponde ao volume de NaCl. Revisar indicação, sódio sérico, volume final, número de etapas, osmolaridade final, velocidade de infusão, via de infusão e protocolo institucional.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__3":", equivalente a {0} mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_gluconato_de_calcio_muito_concentrado_c":"Gluconato de cálcio muito concentrado: concentração final estimada de {0} mg/mL de gluconato de cálcio na solução. Esse valor está acima de 50 mg/mL, concentração máxima descrita para bolus diluído, e é inadequado como referência para infusão contínua. Para ficar em até 50 mg/mL, o volume total da solução precisaria ser de pelo menos {1} mL por etapa{2} Esse valor não corresponde ao volume de gluconato de cálcio. Revisar dose, volume final, velocidade de infusão, cálcio sérico/ionizado, compatibilidades, risco de extravasamento, via de infusão e protocolo institucional.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__4":", equivalente a {0} mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_gluconato_de_calcio_concentrado_concent":"Gluconato de cálcio concentrado: concentração final estimada de {0} mg/mL de gluconato de cálcio na solução. Para infusão contínua, referências de bula descrevem diluição usual até 10 mg/mL. Para ficar em até 10 mg/mL, o volume total da solução precisaria ser de pelo menos {1} mL por etapa{2} Esse valor não corresponde ao volume de gluconato de cálcio. Revisar dose, volume final, velocidade de infusão, cálcio sérico/ionizado, compatibilidades, risco de extravasamento, via de infusão e protocolo institucional.","electrolyteosmolarityalert_osmolaridade_reduzida_solucao_hipotonic":"Osmolaridade reduzida / solução hipotônica: osmolaridade estimada de {0} mOsm/L, abaixo da referência conservadora de {1} mOsm/L. Soluções muito hipotônicas podem promover entrada de água nas células, edema celular e hemólise, especialmente em infusão rápida, via periférica ou contato com sangue/hemoderivados. Revisar composição da solução, concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão e protocolo institucional antes de infundir.","electrolyteosmolarityalert_osmolaridade_aumentada_osmolaridade_est":"Osmolaridade aumentada: osmolaridade estimada de {0} mOsm/L, acima da referência conservadora de {1} mOsm/L.{2} Revisar concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão, compatibilidades e protocolo institucional.","electrolyteosmolarityalert_osmolaridade_limitrofe_elevada_osmolari":"Osmolaridade limítrofe/elevada: osmolaridade estimada de {0} mOsm/L, acima da referência de alerta de {1} mOsm/L.{2} Revisar concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão, compatibilidades e protocolo institucional.","electrolyteosmolarityalert_volume_base_sg_por_etapa_igual_a_zero_a":"Volume base SG por etapa igual a zero. A etapa calculada ficou composta apenas por eletrólitos; revisar a adequação do volume final, osmolaridade e segurança da infusão.","mixautoadjustmentalert_volume_base_glicosado_aumentado_automat":"Volume base glicosado aumentado automaticamente: a mistura calculada tinha {0} com volume positivo menor que {1} mL. Para manter a exibição com 1 casa decimal e tornar a mistura operacionalmente representável, o volume base foi aumentado de {2} mL para {3} mL por etapa. A taxa hídrica total e a TIG foram recalculadas.","glucosetigalert_glicose_concentrada_concentracao_deseja":"Glicose concentrada: concentração desejada de {0}%. Concentrações acima de {1}% exigem revisão da osmolaridade, glicemia, compatibilidade, velocidade de infusão e via de acesso; em geral, evitar acesso periférico de rotina e considerar acesso central ou umbilical com ponta central confirmada conforme protocolo institucional.","glucosetigalert_glicose_acima_de_10_concentracao_deseja":"Glicose acima de 10%: concentração desejada de {0}%. Revisar osmolaridade final, sítio venoso, risco de flebite/extravasamento, glicemia e protocolo institucional.","glucosetigalert_tig_muito_elevada_x_mg_kg_min_revisar_g":"TIG muito elevada: {0} mg/kg/min. Revisar glicemia, idade gestacional, dia de vida, necessidade metabólica, concentração de glicose, volume, velocidade de infusão e protocolo institucional.","glucosetigalert_tig_elevada_x_mg_kg_min_correlacionar_c":"TIG elevada: {0} mg/kg/min. Correlacionar com glicemia, prematuridade, dia de vida, necessidade metabólica, concentração de glicose, volume e segurança da infusão.","glucosesolutionlabel_agua_destilada":"Água destilada","glucosesolutionlabel_s_g_x":"S.G. {0}%","buildprescriptionstagetext_x_x_ml":"{0} - {1} mL","buildprescriptionstagetext_x_x_ml_2":"{0} - {1} mL","buildprescriptionstagetext_s_g_x_x_ml":"S.G. {0}% - {1} mL","buildprescriptionstagetext_nacl_x_x_ml":"NaCl {0}% - {1} mL","buildprescriptionstagetext_kcl_10_x_ml":"KCl 10% - {0} mL","buildprescriptionstagetext_gluconato_de_ca_10_x_ml":"Gluc. de Cálcio 10% - {0} mL","buildprescriptionstagetext_volume_total_x_ml":"Volume Total = {0} mL","buildprescriptionstagetext_infundir_a_x_ml_hora_de_x_x_horas":"Infundir a {0} mL/hora de {1}/{2} horas","buildprescriptionstagetext_tig_x_mg_kg_minuto":"TIG = {0} mg/kg/minuto","showweightautoadjustmenttoast_peso_ajustado_automaticamente_de_x_kg_p":"Peso ajustado automaticamente de {0} kg para {1} kg, pois o peso máximo permitido nesta ferramenta é 20 kg.","showstageautoadjustmenttoast_numero_de_etapas_ajustado_automaticamen":"Número de etapas ajustado automaticamente de {0} para {1}, para manter o Volume base glicosado por Etapa em até {2} mL. Novo volume base: {3} mL por etapa.","field_label_peso_de_calculo":"Peso de Cálculo","updatestagedurations_etapas_dia_x_h_por_etapa":"etapas/dia · {0} h por etapa","refreshresultstatus_yes_revise_o_campo_indicado_a_prescricao_an":"Revise o campo indicado. A prescrição anterior não corresponde aos dados em edição.","refreshresultstatus_no_yes_dados_alterados_confirme_o_campo_ou_use":"Dados alterados. Confirme o campo ou use Calcular para atualizar os resultados.","refreshresultstatus_no_no_yes_calculo_atualizado":"Cálculo atualizado.","refreshresultstatus_no_no_no_aguardando_calculo_valido":"Aguardando cálculo válido.","rawfielderror_yes_informe_o_peso_de_calculo_antes_de_calc":"Informe o Peso de Cálculo antes de calcular.","rawfielderror_complete_o_numero_apos_o_separador_deci":"Complete o número após o separador decimal.","rawfielderror_no_informe_um_numero_valido_neste_campo":"Informe um número válido neste campo.","error_01_a_tig_calculada_gerou_concentracao_f":"A TIG calculada gerou concentração fora da faixa possível (0% a 50%).","error_02_peso_0_3_kg_nao_suportado_por_esta_f":"Peso \u003c 0,3 kg não suportado por esta ferramenta.","error_03_peso_20_kg_nao_suportado_por_esta_fe":"Peso \u003e 20 kg não suportado por esta ferramenta.","error_04_etapas_devem_ser_uma_das_opcoes_perm":"Etapas devem ser uma das opções permitidas: 1, 2, 3, 4, 6, 8 ou 12.","error_05_horas_por_etapa_invalidas":"Horas por etapa inválidas.","error_06_os_soros_glicosados_permitidos_sao_0":"Os soros glicosados permitidos são: 0%, 5%, 10%, 25% e 50%.","error_07_o_1_soro_deve_ter_concentracao_menor":"O 1º soro deve ter concentração menor que o 2º.","error_08_volumes_dos_soros_nao_podem_ser_nega":"Volumes dos soros não podem ser negativos.","error_09_concentracao_desejada_deve_estar_ent":"Concentração desejada deve estar entre os dois soros (inclusive).","error_10_a_mistura_resultou_em_volume_negativ":"A mistura resultou em volume negativo.","error_11_volume_base_da_etapa_invalido":"Volume base da etapa inválido.","error_12_os_volumes_dos_soros_nao_podem_exced":"Os volumes dos soros não podem exceder o volume base.","error_13_concentracao_desejada_fora_do_interv":"Concentração desejada fora do intervalo entre os soros.","error_14_valores_clinicos_nao_podem_ser_negat":"Valores clínicos não podem ser negativos.","error_15_volumes_nao_podem_ser_negativos":"Volumes não podem ser negativos.","error_16_volume_total_da_etapa_menor_que_a_so":"Volume total da etapa menor que a soma bruta dos eletrólitos.","error_17_invariante_violada_volume_base_da_mi":"Invariante violada: volume base da mistura deve acompanhar o volume base bruto da prescrição.","error_18_invariante_violada_volume_total_da_e":"Invariante violada: volume total da etapa deve ser a soma dos valores brutos da prescrição.","error_19_invariante_violada_volume_24h_incons":"Invariante violada: volume 24h inconsistente.","error_20_invariante_violada_taxa_hidrica_inco":"Invariante violada: taxa hídrica inconsistente.","error_21_invariante_violada_ml_h_inconsistent":"Invariante violada: mL/h inconsistente.","error_22_invariante_violada_vs1_vs2_deve_ser_":"Invariante violada: vs1 + vs2 deve ser igual ao volume base.","error_23_invariante_violada_osmolaridade_esti":"Invariante violada: osmolaridade estimada inconsistente.","error_24_informe_o_peso_de_calculo_antes_de_c":"Informe o Peso de Cálculo antes de calcular.","error_25_campo_nao_mapeado":"Campo não mapeado.","error_26_intencao_de_calculo_nao_mapeada":"Intenção de cálculo não mapeada.","error_27_valor_numerico_invalido":"Valor numérico inválido.","error_mix_operational_minimum_exceeds_volume":"O volume mínimo para tornar a mistura glicosada operacional com 1 casa decimal seria {0} mL por etapa, mas isso ultrapassa o limite máximo permitido para o volume hídrico total. Revisar concentração desejada, soros selecionados, número de etapas e prescrição."}}</script><script id="hvneo-android-native-i18n">(function(){
+<script id="android-i18n-catalog" type="application/json">{"pt-BR":{"static_001":"Cálculo de Hidratação Venosa","static_002":"Erro de validação","static_003":"Hidratação Venosa Neonatal","static_004":"Preparo por etapas de Hidratação Venosa Neonatal com mistura de soluções e cálculo da Taxa de Infusão de Glicose","static_005":"Limpar dados","static_006":"Sair","static_007":"Português","static_008":"English","static_009":"ⓘ Dados recuperados","static_010":"Dados anteriores foram recuperados. Confirme as informações antes de utilizar os resultados.","static_011":"Parâmetros de Entrada","static_012":"Peso de cálculo","static_013":"kg","static_014":"Número de Etapas","static_015":"1    (24/24 h)","static_016":"2    (12/12 h)","static_017":"3    (08/08 h)","static_018":"4    (06/06 h)","static_019":"6    (04/04 h)","static_020":"8    (03/03 h)","static_021":"12    (02/02 h)","static_022":"etapas/dia","static_023":"Taxa hídrica","static_024":"ml/kg/dia","static_025":"Sódio","static_026":"mEq/kg/dia","static_027":"Potássio","static_028":"mEq/kg/dia","static_029":"Cálcio","static_030":"mg/kg/dia de gluconato de cálcio 10%","static_031":"Calcular","static_032":"Limpar","attribute_001":"Voltar ao início","attribute_002":"Voltar ao início","static_033":"Mistura de Soluções Glicosadas","static_034":"Volume por Etapa","static_035":"ml","static_036":"Concentração desejada","static_037":"% glicose","static_038":"Primeiro Soro (menor)","static_039":"0% (Água destilada)","static_040":"% glicose","static_041":"Volume do 1º soro","static_042":"ml","static_043":"Segundo Soro (maior)","static_044":"0% (Água destilada)","static_045":"% glicose","static_046":"Volume do 2º soro","static_047":"ml","static_048":"T.I.G.","static_049":"mg/kg/minuto","static_050":"Calcular","attribute_003":"Voltar ao início","attribute_004":"Voltar ao início","static_051":"Prescrição por Etapa","static_052":"Volume base glicosado por etapa","static_053":"ml","static_054":"NaCl 20%","static_055":"ml","static_056":"KCl 10%","static_057":"ml","static_058":"Gluc. de Cálcio 10%","static_059":"ml","static_060":"Volume total da etapa","static_061":"ml","static_062":"Velocidade de infusão","static_063":"ml/hora","static_064":"Tempo por etapa","static_065":"horas","static_066":"Volume nas 24h","static_067":"ml","static_068":"Taxa hídrica total","static_069":"ml/kg/dia","static_070":"Peso de cálculo","static_071":"kg","static_072":"Número de Etapas","static_073":"1    (24/24 h)","static_074":"2    (12/12 h)","static_075":"3    (08/08 h)","static_076":"4    (06/06 h)","static_077":"6    (04/04 h)","static_078":"8    (03/03 h)","static_079":"12    (02/02 h)","static_080":"etapas/dia","static_081":"Osmolaridade estimada","static_082":"mOsm/L","static_083":"Calcular","attribute_005":"Voltar ao início","attribute_006":"Voltar ao início","static_084":"Prescrição","attribute_007":"A prescrição da hidratação será montada automaticamente conforme os cálculos atuais.","static_085":"Gerar","static_086":"Copiar","attribute_008":"Voltar ao início","attribute_009":"Voltar ao início","static_087":"Referências","static_088":"TRISSEL, L. A.","static_089":"Handbook on Injectable Drugs","static_090":". 18. ed. Bethesda: American Society of Health-System Pharmacists, 2015.","static_091":"Aviso Legal e Isenção de Responsabilidade","static_092":"Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","static_093":"Política de Privacidade","static_094":"Termos de Serviço","static_095":"Desenvolvido por Adão L. L. Couto","attribute_010":"Voltar ao início","attribute_011":"Voltar ao início","dynamic_unexpected_error":"Ocorreu um erro inesperado.","dynamic_prescription_updated":"Prescrição atualizada.","dynamic_awaiting_calculation":"Aguardando cálculo.","dynamic_copied":"✓ Copiado","dynamic_copy_manually":"Selecione o texto e copie manualmente.","dynamic_text_cleared":"Texto limpo.","dynamic_automatic_calculation":"Calculado automaticamente.","dynamic_clinical_alert_title":"ALERTAS CLÍNICOS","dynamic_mix_adjustment_title":"AJUSTE AUTOMÁTICO DA MISTURA","dynamic_browser_close":"O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.","role_title_campo_editavel_de_entrada_direta":"Campo editável de entrada direta.","role_title_campo_editavel_para_recalculo_inverso_d":"Campo editável para recálculo inverso da prescrição.","role_title_campo_editavel_com_calculo_reverso":"Campo editável com cálculo reverso.","role_title_campo_apenas_de_exibicao_automatica":"Campo apenas de exibição automática.","applyminimumoperationalmixvolume_1_soro":"1º soro","applyminimumoperationalmixvolume_2_soro":"2º soro","mix_conjunction_e":" e ","formatosmolarityminimumvolumetext_mantendo_a_mesma_concentracao_de_glicos":" Mantendo a mesma concentração de glicose desejada, não há volume total finito capaz de reduzir a osmolaridade estimada até %1$s mOsm/L; seria necessário reduzir a concentração de glicose e/ou a carga de solutos.","formatosmolarityminimumvolumetext_nao_foi_possivel_estimar_com_seguranca":" Não foi possível estimar com segurança o volume mínimo apenas a partir da osmolaridade calculada.","osmolaridade_contexto_yes_mantendo_a_mesma_concentracao_de_glicos":" Mantendo a mesma concentração de glicose desejada e as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos ","osmolaridade_contexto_no_mantendo_as_mesmas_cargas_de_eletrolito":" Mantendo as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos ","osmolaridade_contexto_yes_glicose_nacl_kcl_ou_gluconato_de_calcio":"glicose, NaCl, KCl ou gluconato de cálcio","osmolaridade_contexto_no_nacl_kcl_ou_gluconato_de_calcio":"NaCl, KCl ou gluconato de cálcio","formatosmolarityminimumvolumetext_option_yes_equivalente_a_x_ml_kg_dia_de_":", equivalente a %1$s mL/kg/dia de volume hídrico total","formatosmolarityminimumvolumetext_xx_ml_por_etapax_para_atingir_essa_refe":"%1$s%2$s mL por etapa%3$s, para atingir essa referência. Esse valor é uma estimativa físico-química e não corresponde ao volume de %4$s.","electrolyteosmolarityalert_modo_precisao_ativado_para_peso_1_5_kg":"Modo precisão ativado para peso < 1,5 kg: os volumes de NaCl e KCl são exibidos com 2 casas decimais, o gluconato de cálcio com 1 casa decimal e o volume base glicosado em mL inteiros.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume_":", equivalente a %1$s mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_potassio_elevado_concentracao_final_est":"Potássio elevado: concentração final estimada de %1$s mEq/L, acima da referência conservadora de %2$s mEq/L. Para diluir a dose de potássio prescrita até 40 mEq/L, o volume total da solução precisaria ser de pelo menos %3$s mL por etapa%4$s Esse valor não corresponde ao volume de KCl. Revisar dose de K, volume final, número de etapas, velocidade de infusão, monitorização, via de infusão e protocolo institucional.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__2":", equivalente a %1$s mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_sodio_elevado_concentracao_final_estima":"Sódio elevado: concentração final estimada de %1$s mEq/L, acima da referência isotônica de %2$s mEq/L. Para diluir a carga de sódio prescrita até a referência isotônica de 154 mEq/L, o volume total da solução precisaria ser de pelo menos %3$s mL por etapa%4$s Esse valor não corresponde ao volume de NaCl. Revisar indicação, sódio sérico, volume final, número de etapas, osmolaridade final, velocidade de infusão, via de infusão e protocolo institucional.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__3":", equivalente a %1$s mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_gluconato_de_calcio_muito_concentrado_c":"Gluconato de cálcio muito concentrado: concentração final estimada de %1$s mg/mL de gluconato de cálcio na solução. Esse valor está acima de 50 mg/mL, concentração máxima descrita para bolus diluído, e é inadequado como referência para infusão contínua. Para ficar em até 50 mg/mL, o volume total da solução precisaria ser de pelo menos %2$s mL por etapa%3$s Esse valor não corresponde ao volume de gluconato de cálcio. Revisar dose, volume final, velocidade de infusão, cálcio sérico/ionizado, compatibilidades, risco de extravasamento, via de infusão e protocolo institucional.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__4":", equivalente a %1$s mL/kg/dia de volume hídrico total.","electrolyteosmolarityalert_gluconato_de_calcio_concentrado_concent":"Gluconato de cálcio concentrado: concentração final estimada de %1$s mg/mL de gluconato de cálcio na solução. Para infusão contínua, referências de bula descrevem diluição usual até 10 mg/mL. Para ficar em até 10 mg/mL, o volume total da solução precisaria ser de pelo menos %2$s mL por etapa%3$s Esse valor não corresponde ao volume de gluconato de cálcio. Revisar dose, volume final, velocidade de infusão, cálcio sérico/ionizado, compatibilidades, risco de extravasamento, via de infusão e protocolo institucional.","electrolyteosmolarityalert_osmolaridade_reduzida_solucao_hipotonic":"Osmolaridade reduzida / solução hipotônica: osmolaridade estimada de %1$s mOsm/L, abaixo da referência conservadora de %2$s mOsm/L. Soluções muito hipotônicas podem promover entrada de água nas células, edema celular e hemólise, especialmente em infusão rápida, via periférica ou contato com sangue/hemoderivados. Revisar composição da solução, concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão e protocolo institucional antes de infundir.","electrolyteosmolarityalert_osmolaridade_aumentada_osmolaridade_est":"Osmolaridade aumentada: osmolaridade estimada de %1$s mOsm/L, acima da referência conservadora de %2$s mOsm/L.%3$s Revisar concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão, compatibilidades e protocolo institucional.","electrolyteosmolarityalert_osmolaridade_limitrofe_elevada_osmolari":"Osmolaridade limítrofe/elevada: osmolaridade estimada de %1$s mOsm/L, acima da referência de alerta de %2$s mOsm/L.%3$s Revisar concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão, compatibilidades e protocolo institucional.","electrolyteosmolarityalert_volume_base_sg_por_etapa_igual_a_zero_a":"Volume base SG por etapa igual a zero. A etapa calculada ficou composta apenas por eletrólitos; revisar a adequação do volume final, osmolaridade e segurança da infusão.","mixautoadjustmentalert_volume_base_glicosado_aumentado_automat":"Volume base glicosado aumentado automaticamente: a mistura calculada tinha %1$s com volume positivo menor que %2$s mL. Para manter a exibição com 1 casa decimal e tornar a mistura operacionalmente representável, o volume base foi aumentado de %3$s mL para %4$s mL por etapa. A taxa hídrica total e a TIG foram recalculadas.","glucosetigalert_glicose_concentrada_concentracao_deseja":"Glicose concentrada: concentração desejada de %1$s%%. Concentrações acima de %2$s%% exigem revisão da osmolaridade, glicemia, compatibilidade, velocidade de infusão e via de acesso; em geral, evitar acesso periférico de rotina e considerar acesso central ou umbilical com ponta central confirmada conforme protocolo institucional.","glucosetigalert_glicose_acima_de_10_concentracao_deseja":"Glicose acima de 10%%: concentração desejada de %1$s%%. Revisar osmolaridade final, sítio venoso, risco de flebite/extravasamento, glicemia e protocolo institucional.","glucosetigalert_tig_muito_elevada_x_mg_kg_min_revisar_g":"TIG muito elevada: %1$s mg/kg/min. Revisar glicemia, idade gestacional, dia de vida, necessidade metabólica, concentração de glicose, volume, velocidade de infusão e protocolo institucional.","glucosetigalert_tig_elevada_x_mg_kg_min_correlacionar_c":"TIG elevada: %1$s mg/kg/min. Correlacionar com glicemia, prematuridade, dia de vida, necessidade metabólica, concentração de glicose, volume e segurança da infusão.","glucosesolutionlabel_agua_destilada":"Água destilada","glucosesolutionlabel_s_g_x":"S.G. %1$s%%","buildprescriptionstagetext_x_x_ml":"%1$s - %2$s mL","buildprescriptionstagetext_x_x_ml_2":"%1$s - %2$s mL","buildprescriptionstagetext_s_g_x_x_ml":"S.G. %1$s%% - %2$s mL","buildprescriptionstagetext_nacl_x_x_ml":"NaCl %1$s%% - %2$s mL","buildprescriptionstagetext_kcl_10_x_ml":"KCl 10%% - %1$s mL","buildprescriptionstagetext_gluconato_de_ca_10_x_ml":"Gluc. de Cálcio 10%% - %1$s mL","buildprescriptionstagetext_volume_total_x_ml":"Volume Total = %1$s mL","buildprescriptionstagetext_infundir_a_x_ml_hora_de_x_x_horas":"Infundir a %1$s mL/hora de %2$s/%3$s horas","buildprescriptionstagetext_tig_x_mg_kg_minuto":"TIG = %1$s mg/kg/minuto","showweightautoadjustmenttoast_peso_ajustado_automaticamente_de_x_kg_p":"Peso ajustado automaticamente de %1$s kg para %2$s kg, pois o peso máximo permitido nesta ferramenta é 20 kg.","showstageautoadjustmenttoast_numero_de_etapas_ajustado_automaticamen":"Número de etapas ajustado automaticamente de %1$s para %2$s, para manter o Volume base glicosado por Etapa em até %3$s mL. Novo volume base: %4$s mL por etapa.","field_label_peso_de_calculo":"Peso de Cálculo","updatestagedurations_etapas_dia_x_h_por_etapa":"etapas/dia · %1$s h por etapa","refreshresultstatus_yes_revise_o_campo_indicado_a_prescricao_an":"Revise o campo indicado. A prescrição anterior não corresponde aos dados em edição.","refreshresultstatus_no_yes_dados_alterados_confirme_o_campo_ou_use":"Dados alterados. Confirme o campo ou use Calcular para atualizar os resultados.","refreshresultstatus_no_no_yes_calculo_atualizado":"Cálculo atualizado.","refreshresultstatus_no_no_no_aguardando_calculo_valido":"Aguardando cálculo válido.","rawfielderror_yes_informe_o_peso_de_calculo_antes_de_calc":"Informe o Peso de Cálculo antes de calcular.","rawfielderror_complete_o_numero_apos_o_separador_deci":"Complete o número após o separador decimal.","rawfielderror_no_informe_um_numero_valido_neste_campo":"Informe um número válido neste campo.","error_01_a_tig_calculada_gerou_concentracao_f":"A TIG calculada gerou concentração fora da faixa possível (0% a 50%).","error_02_peso_0_3_kg_nao_suportado_por_esta_f":"Peso < 0,3 kg não suportado por esta ferramenta.","error_03_peso_20_kg_nao_suportado_por_esta_fe":"Peso > 20 kg não suportado por esta ferramenta.","error_04_etapas_devem_ser_uma_das_opcoes_perm":"Etapas devem ser uma das opções permitidas: 1, 2, 3, 4, 6, 8 ou 12.","error_05_horas_por_etapa_invalidas":"Horas por etapa inválidas.","error_06_os_soros_glicosados_permitidos_sao_0":"Os soros glicosados permitidos são: 0%, 5%, 10%, 25% e 50%.","error_07_o_1_soro_deve_ter_concentracao_menor":"O 1º soro deve ter concentração menor que o 2º.","error_08_volumes_dos_soros_nao_podem_ser_nega":"Volumes dos soros não podem ser negativos.","error_09_concentracao_desejada_deve_estar_ent":"Concentração desejada deve estar entre os dois soros (inclusive).","error_10_a_mistura_resultou_em_volume_negativ":"A mistura resultou em volume negativo.","error_11_volume_base_da_etapa_invalido":"Volume base da etapa inválido.","error_12_os_volumes_dos_soros_nao_podem_exced":"Os volumes dos soros não podem exceder o volume base.","error_13_concentracao_desejada_fora_do_interv":"Concentração desejada fora do intervalo entre os soros.","error_14_valores_clinicos_nao_podem_ser_negat":"Valores clínicos não podem ser negativos.","error_15_volumes_nao_podem_ser_negativos":"Volumes não podem ser negativos.","error_16_volume_total_da_etapa_menor_que_a_so":"Volume total da etapa menor que a soma bruta dos eletrólitos.","error_17_invariante_violada_volume_base_da_mi":"Invariante violada: volume base da mistura deve acompanhar o volume base bruto da prescrição.","error_18_invariante_violada_volume_total_da_e":"Invariante violada: volume total da etapa deve ser a soma dos valores brutos da prescrição.","error_19_invariante_violada_volume_24h_incons":"Invariante violada: volume 24h inconsistente.","error_20_invariante_violada_taxa_hidrica_inco":"Invariante violada: taxa hídrica inconsistente.","error_21_invariante_violada_ml_h_inconsistent":"Invariante violada: mL/h inconsistente.","error_22_invariante_violada_vs1_vs2_deve_ser_":"Invariante violada: vs1 + vs2 deve ser igual ao volume base.","error_23_invariante_violada_osmolaridade_esti":"Invariante violada: osmolaridade estimada inconsistente.","error_24_informe_o_peso_de_calculo_antes_de_c":"Informe o Peso de Cálculo antes de calcular.","error_25_campo_nao_mapeado":"Campo não mapeado.","error_26_intencao_de_calculo_nao_mapeada":"Intenção de cálculo não mapeada.","error_27_valor_numerico_invalido":"Valor numérico inválido.","error_mix_operational_minimum_exceeds_volume":"O volume mínimo para tornar a mistura glicosada operacional com 1 casa decimal seria %1$s mL por etapa, mas isso ultrapassa o limite máximo permitido para o volume hídrico total. Revisar concentração desejada, soros selecionados, número de etapas e prescrição.","error_volume_base_menor_05ml":"Volume base glicosado inferior a 0,5 mL por etapa: a montagem em mL inteiros resultaria em 0 mL. Revise a composição ou o volume.","error_eletrolitos_excedem_limite_hidrico":"Volume dos eletrólitos excede o limite hídrico de 200 mL/kg/dia.","error_concentracao_nacl_invalida":"Concentração de NaCl inválida.","input_mask_invalid":"Valor incompatível com o formato do campo. Corrija a entrada antes de calcular.","input_mask_adjusted":"%1$s: valor ajustado de %2$s para %3$s.","input_integer_required":"Este campo aceita somente números inteiros. Corrija o valor informado.","input_max_adjusted":"%1$s: valor informado %2$s; ajustado ao máximo permitido de %3$s.","input_negative_invalid":"Valores negativos não são permitidos neste campo.","electrolyte_volume_adjustment":"Volume insuficiente para os eletrólitos. A Taxa hídrica total foi alterada de %1$s para %2$s mL/kg/dia para comportar %3$s mL de eletrólitos por etapa."}}</script><script id="hvneo-android-native-i18n">(function(){
 'use strict';
 var catalogElement=document.getElementById('android-i18n-catalog');
 var original=JSON.parse(catalogElement.textContent)['pt-BR'];
-var nativeText=Object.create(null);
-function t(key){return Object.prototype.hasOwnProperty.call(nativeText,key)?nativeText[key]:(original[key]||'');}
-function f(key, args){
-  var values=Array.isArray(args)?args:[];
-  return t(key).replace(/\{([0-9]+)\}/g,function(_,n){
-    var i=Number(n);return i<values.length?String(values[i]):'{'+n+'}';
-  });
+var nativeByLanguage=Object.create(null);
+var language=document.documentElement.lang==='en-US'?'en-US':'pt-BR';
+var englishResources={"static_003":"Neonatal Intravenous Fluid Therapy","static_001":"Intravenous Fluid Calculation","static_002":"Validation error","static_004":"Stage-by-stage preparation of neonatal IV fluids, solution mixing, and glucose infusion rate calculation","static_005":"Clear data","static_011":"Input Parameters","static_012":"Calculation weight","static_014":"Number of stages/interval in hours","static_022":"stages/day","static_023":"Fluid rate","static_030":"mg/kg/day of calcium gluconate 10%","static_031":"Calculate","static_032":"Clear","static_033":"Dextrose Solution Mixing","static_036":"Desired concentration","static_037":"% dextrose","static_039":"0% (Distilled water)","static_040":"% dextrose","static_041":"Volume of 1st solution","static_044":"0% (Distilled water)","static_045":"% dextrose","static_046":"Volume of 2nd solution","static_049":"mg/kg/minute","static_050":"Calculate","static_051":"Prescription per Stage","static_052":"Dextrose base volume per stage","static_060":"Total volume per stage","static_062":"Infusion rate","static_063":"mL/hour","static_064":"Time per stage","static_065":"hours","static_066":"24-hour volume","static_068":"Total fluid rate","static_070":"Calculation weight","static_072":"Number of stages/interval in hours","static_080":"stages/day","static_081":"Estimated osmolarity","static_083":"Calculate","static_084":"Prescription","attribute_007":"The fluid prescription will be assembled automatically based on current calculations.","static_085":"Generate","static_086":"Copy","static_087":"References","static_091":"Legal Disclaimer and Limitation of Liability","static_092":"This software and all information it contains are provided exclusively for educational purposes and as a medical reference aid. THIS SYSTEM DOES NOT REPLACE INDIVIDUAL CLINICAL JUDGMENT, MEDICAL HISTORY TAKING, OR PHYSICAL EXAMINATION. Information presented here must not be used in isolation for patient diagnosis, management, or treatment. Responsibility for clinical decisions, prescriptions, or interventions rests entirely with the appropriately qualified treating healthcare professional. The developers do not guarantee the absolute accuracy of all information and disclaim liability for direct, indirect, financial, or non-financial harm arising from inappropriate use, misinterpretation, or exclusive reliance on this system. Patients and nonprofessionals using this software should always seek guidance from a qualified physician before making healthcare decisions.","static_095":"Developed by Adão L. L. Couto","dynamic_unexpected_error":"An unexpected error occurred.","dynamic_prescription_updated":"Prescription updated.","dynamic_awaiting_calculation":"Waiting for calculation.","dynamic_copied":"✓ Copied","dynamic_copy_manually":"Select the text and copy it manually.","dynamic_text_cleared":"Text cleared.","dynamic_automatic_calculation":"Calculated automatically.","dynamic_clinical_alert_title":"CLINICAL ALERTS","dynamic_mix_adjustment_title":"AUTOMATIC MIXTURE ADJUSTMENT","role_title_campo_editavel_de_entrada_direta":"Editable direct-entry field.","role_title_campo_editavel_para_recalculo_inverso_d":"Editable field for reverse prescription calculation.","role_title_campo_editavel_com_calculo_reverso":"Editable field with reverse calculation.","role_title_campo_apenas_de_exibicao_automatica":"Automatic display-only field.","formatosmolarityminimumvolumetext_mantendo_a_mesma_concentracao_de_glicos":" Keeping the same desired dextrose concentration, no finite total volume can reduce the estimated osmolarity to %1$s mOsm/L; the dextrose concentration and/or solute load would need to be reduced.","formatosmolarityminimumvolumetext_nao_foi_possivel_estimar_com_seguranca":" The minimum volume could not be safely estimated based on calculated osmolarity alone.","osmolaridade_contexto_yes_mantendo_a_mesma_concentracao_de_glicos":" Keeping the desired dextrose concentration and electrolyte loads unchanged, the estimated total solution volume would need to be at least ","osmolaridade_contexto_no_mantendo_as_mesmas_cargas_de_eletrolito":" Keeping electrolyte loads unchanged, the estimated total solution volume would need to be at least ","osmolaridade_contexto_yes_glicose_nacl_kcl_ou_gluconato_de_calcio":"dextrose, NaCl, KCl, or calcium gluconate","osmolaridade_contexto_no_nacl_kcl_ou_gluconato_de_calcio":"NaCl, KCl, or calcium gluconate","formatosmolarityminimumvolumetext_option_yes_equivalente_a_x_ml_kg_dia_de_":", equivalent to %1$s mL/kg/day of total fluid volume","formatosmolarityminimumvolumetext_xx_ml_por_etapax_para_atingir_essa_refe":"%1$s%2$s mL per stage%3$s, to reach this reference. This is a physicochemical estimate and does not represent the volume of %4$s.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume_":", equivalent to %1$s mL/kg/day of total fluid volume.","electrolyteosmolarityalert_potassio_elevado_concentracao_final_est":"Elevated potassium: estimated final concentration of %1$s mEq/L, above the conservative reference of %2$s mEq/L. To dilute the prescribed potassium dose to 40 mEq/L, the total solution volume would need to be at least %3$s mL per stage%4$s This value does not represent the volume of KCl. Review potassium dose, final volume, stage count, infusion rate, monitoring, access route, and institutional protocol.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__2":", equivalent to %1$s mL/kg/day of total fluid volume.","electrolyteosmolarityalert_sodio_elevado_concentracao_final_estima":"Elevated sodium: estimated final concentration of %1$s mEq/L, above the isotonic reference of %2$s mEq/L. To dilute the prescribed sodium load to the 154 mEq/L isotonic reference, total solution volume would need to be at least %3$s mL per stage%4$s This value does not represent the volume of NaCl. Review indication, serum sodium, final volume, stage count, final osmolarity, infusion rate, access route, and institutional protocol.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__3":", equivalent to %1$s mL/kg/day of total fluid volume.","electrolyteosmolarityalert_gluconato_de_calcio_muito_concentrado_c":"Highly concentrated calcium gluconate: estimated final concentration of %1$s mg/mL of calcium gluconate in solution. This exceeds 50 mg/mL, the maximum concentration described for a diluted bolus, and is unsuitable as a reference for continuous infusion. To remain at or below 50 mg/mL, total solution volume would need to be at least %2$s mL per stage%3$s This value does not represent calcium gluconate volume. Review dose, final volume, infusion rate, serum/ionized calcium, compatibility, extravasation risk, access route, and institutional protocol.","electrolyteosmolarityalert_option_yes_equivalente_a_x_ml_kg_dia_de_volume__4":", equivalent to %1$s mL/kg/day of total fluid volume.","electrolyteosmolarityalert_gluconato_de_calcio_concentrado_concent":"Concentrated calcium gluconate: estimated final concentration of %1$s mg/mL of calcium gluconate in solution. For continuous infusion, labeling describes usual dilution to 10 mg/mL. To remain at or below 10 mg/mL, total solution volume would need to be at least %2$s mL per stage%3$s This value does not represent calcium gluconate volume. Review dose, final volume, infusion rate, serum/ionized calcium, compatibility, extravasation risk, access route, and institutional protocol.","electrolyteosmolarityalert_osmolaridade_reduzida_solucao_hipotonic":"Low osmolarity / hypotonic solution: estimated osmolarity of %1$s mOsm/L, below the conservative reference of %2$s mOsm/L. Markedly hypotonic solutions may cause cellular water influx, swelling, and hemolysis, particularly with rapid infusion, peripheral access, or contact with blood products. Review solution composition, dextrose concentration, electrolytes, final volume, infusion rate, access route, and institutional protocol before infusing.","electrolyteosmolarityalert_osmolaridade_aumentada_osmolaridade_est":"Elevated osmolarity: estimated osmolarity of %1$s mOsm/L, above the conservative reference of %2$s mOsm/L.%3$s Review dextrose concentration, electrolytes, final volume, infusion rate, access route, compatibility, and institutional protocol.","electrolyteosmolarityalert_osmolaridade_limitrofe_elevada_osmolari":"Borderline/elevated osmolarity: estimated osmolarity of %1$s mOsm/L, above the alert reference of %2$s mOsm/L.%3$s Review dextrose concentration, electrolytes, final volume, infusion rate, access route, compatibility, and institutional protocol.","electrolyteosmolarityalert_volume_base_sg_por_etapa_igual_a_zero_a":"Dextrose base volume per stage is zero. The calculated stage contains only electrolytes; review the final volume, osmolarity, and infusion safety.","mixautoadjustmentalert_volume_base_glicosado_aumentado_automat":"Dextrose base volume automatically increased: the calculated mixture had %1$s with a positive volume below %2$s mL. To preserve display with one decimal place and make the mixture operationally representable, base volume was increased from %3$s mL to %4$s mL per stage. Total fluid rate and glucose infusion rate were recalculated.","glucosetigalert_glicose_concentrada_concentracao_deseja":"Concentrated dextrose: desired concentration of %1$s%%. Concentrations above %2$s%% require review of osmolarity, glucose levels, compatibility, infusion rate, and vascular access; generally avoid routine peripheral access and consider central or umbilical access with confirmed central tip position per institutional protocol.","glucosetigalert_glicose_acima_de_10_concentracao_deseja":"Dextrose above 10%%: desired concentration of %1$s%%. Review final osmolarity, venous site, phlebitis/extravasation risk, glucose levels, and institutional protocol.","glucosetigalert_tig_muito_elevada_x_mg_kg_min_revisar_g":"Very high glucose infusion rate: %1$s mg/kg/min. Review glucose levels, gestational age, postnatal day, metabolic needs, dextrose concentration, volume, infusion rate, and institutional protocol.","glucosetigalert_tig_elevada_x_mg_kg_min_correlacionar_c":"High glucose infusion rate: %1$s mg/kg/min. Correlate with glucose levels, prematurity, postnatal day, metabolic needs, dextrose concentration, volume, and infusion safety.","glucosesolutionlabel_agua_destilada":"Distilled water","glucosesolutionlabel_s_g_x":"Dextrose %1$s%%","buildprescriptionstagetext_s_g_x_x_ml":"Dextrose %1$s%% - %2$s mL","buildprescriptionstagetext_volume_total_x_ml":"Total Volume = %1$s mL","buildprescriptionstagetext_infundir_a_x_ml_hora_de_x_x_horas":"Infuse at %1$s mL/hour over %2$s/%3$s hours","buildprescriptionstagetext_tig_x_mg_kg_minuto":"GIR = %1$s mg/kg/minute","showstageautoadjustmenttoast_numero_de_etapas_ajustado_automaticamen":"Number of stages automatically adjusted from %1$s to %2$s to keep the dextrose base volume per stage at or below %3$s mL. New base volume: %4$s mL per stage.","updatestagedurations_etapas_dia_x_h_por_etapa":"stages/day · %1$s h per stage","refreshresultstatus_yes_revise_o_campo_indicado_a_prescricao_an":"Review the indicated field. The previous prescription does not correspond to the data being edited.","refreshresultstatus_no_yes_dados_alterados_confirme_o_campo_ou_use":"Data changed. Confirm the field or select Calculate to update the results.","refreshresultstatus_no_no_yes_calculo_atualizado":"Calculation updated.","refreshresultstatus_no_no_no_aguardando_calculo_valido":"Waiting for valid calculation.","rawfielderror_yes_informe_o_peso_de_calculo_antes_de_calc":"Enter the calculation weight before calculating.","rawfielderror_complete_o_numero_apos_o_separador_deci":"Complete the number after the decimal separator.","rawfielderror_no_informe_um_numero_valido_neste_campo":"Enter a valid number in this field.","error_01_a_tig_calculada_gerou_concentracao_f":"The calculated glucose infusion rate yielded an impossible concentration (0% to 50%).","error_02_peso_0_3_kg_nao_suportado_por_esta_f":"Weight < 0.3 kg is not supported by this tool.","error_03_peso_20_kg_nao_suportado_por_esta_fe":"Weight > 20 kg is not supported by this tool.","error_04_etapas_devem_ser_uma_das_opcoes_perm":"Stages must be one of the permitted options: 1, 2, 3, 4, 6, 8, or 12.","error_05_horas_por_etapa_invalidas":"Invalid hours per stage.","error_06_os_soros_glicosados_permitidos_sao_0":"Permitted dextrose solutions are: 0%, 5%, 10%, 25%, and 50%.","error_07_o_1_soro_deve_ter_concentracao_menor":"The first solution must have a lower concentration than the second.","error_08_volumes_dos_soros_nao_podem_ser_nega":"Solution volumes cannot be negative.","error_09_concentracao_desejada_deve_estar_ent":"Desired concentration must lie between the two solutions (inclusive).","error_10_a_mistura_resultou_em_volume_negativ":"The mixture produced a negative volume.","error_11_volume_base_da_etapa_invalido":"Invalid stage base volume.","error_12_os_volumes_dos_soros_nao_podem_exced":"Solution volumes cannot exceed the base volume.","error_13_concentracao_desejada_fora_do_interv":"Desired concentration is outside the interval between solutions.","error_14_valores_clinicos_nao_podem_ser_negat":"Clinical values cannot be negative.","error_15_volumes_nao_podem_ser_negativos":"Volumes cannot be negative.","error_16_volume_total_da_etapa_menor_que_a_so":"Total stage volume is below the sum of undiluted electrolyte volumes.","error_24_informe_o_peso_de_calculo_antes_de_c":"Enter the calculation weight before calculating.","error_mix_operational_minimum_exceeds_volume":"The minimum volume required to make the dextrose mixture operational with one decimal place would be %1$s mL per stage, but this exceeds the permitted total fluid volume. Review desired concentration, selected solutions, stage count, and prescription.","error_volume_base_menor_05ml":"Dextrose base volume below 0.5 mL per stage: preparation in whole mL would result in 0 mL. Review the composition or volume.","electrolyte_volume_adjustment":"Insufficient volume for the electrolytes. The total fluid rate was changed from %1$s to %2$s mL/kg/day to accommodate %3$s mL of electrolytes per stage.","static_006":"Exit","static_007":"Português","static_008":"English","static_009":"ⓘ Data recovered","static_010":"Previous data has been recovered. Confirm the information before using the results.","static_013":"kg","static_015":"1    (24/24 h)","static_016":"2    (12/12 h)","static_017":"3    (08/08 h)","static_018":"4    (06/06 h)","static_019":"6    (04/04 h)","static_020":"8    (03/03 h)","static_021":"12    (02/02 h)","static_024":"mL/kg/day","static_025":"Sodium","static_026":"mEq/kg/day","static_027":"Potassium","static_028":"mEq/kg/day","static_029":"Calcium","attribute_001":"Back to top","attribute_002":"Back to top","static_034":"Volume per stage","static_035":"mL","static_038":"First solution (lower concentration)","static_042":"mL","static_043":"Second solution (higher concentration)","static_047":"mL","static_048":"GIR","attribute_003":"Back to top","attribute_004":"Back to top","static_053":"mL","static_054":"NaCl 20%","static_055":"mL","static_056":"KCl 10%","static_057":"mL","static_058":"Calcium gluconate 10%","static_059":"mL","static_061":"mL","static_067":"mL","static_069":"mL/kg/day","static_071":"kg","static_073":"1    (24/24 h)","static_074":"2    (12/12 h)","static_075":"3    (08/08 h)","static_076":"4    (06/06 h)","static_077":"6    (04/04 h)","static_078":"8    (03/03 h)","static_079":"12    (02/02 h)","static_082":"mOsm/L","attribute_005":"Back to top","attribute_006":"Back to top","attribute_008":"Back to top","attribute_009":"Back to top","static_088":"TRISSEL, L. A.","static_089":"Handbook on Injectable Drugs","static_090":". 18th ed. Bethesda: American Society of Health-System Pharmacists, 2015.","static_093":"Privacy Policy","static_094":"Terms of Service","attribute_010":"Back to top","attribute_011":"Back to top","dynamic_browser_close":"The browser does not allow this tab to close automatically. Close it using the browser controls.","applyminimumoperationalmixvolume_1_soro":"first solution","applyminimumoperationalmixvolume_2_soro":"second solution","mix_conjunction_e":" and ","electrolyteosmolarityalert_modo_precisao_ativado_para_peso_1_5_kg":"Precision mode enabled for weight < 1.5 kg: NaCl and KCl volumes are displayed to 2 decimal places, calcium gluconate to 1 decimal place, and the dextrose base volume in whole mL.","buildprescriptionstagetext_x_x_ml":"%1$s - %2$s mL","buildprescriptionstagetext_x_x_ml_2":"%1$s - %2$s mL","buildprescriptionstagetext_nacl_x_x_ml":"NaCl %1$s%% - %2$s mL","buildprescriptionstagetext_kcl_10_x_ml":"KCl 10%% - %1$s mL","buildprescriptionstagetext_gluconato_de_ca_10_x_ml":"Calcium gluconate 10%% - %1$s mL","showweightautoadjustmenttoast_peso_ajustado_automaticamente_de_x_kg_p":"Weight automatically adjusted from %1$s kg to %2$s kg because the maximum weight allowed in this tool is 20 kg.","field_label_peso_de_calculo":"Calculation weight","error_17_invariante_violada_volume_base_da_mi":"Invariant violated: the base volume of the mixture must match the unrounded base volume of the prescription.","error_18_invariante_violada_volume_total_da_e":"Invariant violated: total stage volume must equal the sum of the unrounded prescription values.","error_19_invariante_violada_volume_24h_incons":"Invariant violated: inconsistent 24-hour volume.","error_20_invariante_violada_taxa_hidrica_inco":"Invariant violated: inconsistent fluid rate.","error_21_invariante_violada_ml_h_inconsistent":"Invariant violated: inconsistent mL/h.","error_22_invariante_violada_vs1_vs2_deve_ser_":"Invariant violated: vs1 + vs2 must equal the base volume.","error_23_invariante_violada_osmolaridade_esti":"Invariant violated: inconsistent estimated osmolarity.","error_25_campo_nao_mapeado":"Unmapped field.","error_26_intencao_de_calculo_nao_mapeada":"Unmapped calculation intent.","error_27_valor_numerico_invalido":"Invalid numeric value.","error_eletrolitos_excedem_limite_hidrico":"Electrolyte volume exceeds the fluid limit of 200 mL/kg/day.","error_concentracao_nacl_invalida":"Invalid NaCl concentration.","input_mask_invalid":"Value does not match the field format. Correct the entry before calculating.","input_mask_adjusted":"%1$s: value adjusted from %2$s to %3$s.","input_integer_required":"This field accepts only whole numbers. Correct the entered value.","input_max_adjusted":"%1$s: entered value %2$s; adjusted to the maximum allowed value of %3$s.","input_negative_invalid":"Negative values are not allowed in this field."};
+// Legacy external translate() compatibility only; active UI uses resource keys.
+var compatibilityRows=[["Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","This software and all information it contains are provided exclusively for educational purposes and as a medical reference aid. THIS SYSTEM DOES NOT REPLACE INDIVIDUAL CLINICAL JUDGMENT, MEDICAL HISTORY TAKING, OR PHYSICAL EXAMINATION. Information presented here must not be used in isolation for patient diagnosis, management, or treatment. Responsibility for clinical decisions, prescriptions, or interventions rests entirely with the appropriately qualified treating healthcare professional. The developers do not guarantee the absolute accuracy of all information and disclaim liability for direct, indirect, financial, or non-financial harm arising from inappropriate use, misinterpretation, or exclusive reliance on this system. Patients and nonprofessionals using this software should always seek guidance from a qualified physician before making healthcare decisions."],[" mOsm/L. Soluções muito hipotônicas podem promover entrada de água nas células, edema celular e hemólise, especialmente em infusão rápida, via periférica ou contato com sangue/hemoderivados. Revisar composição da solução, concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão e protocolo institucional antes de infundir."," mOsm/L. Markedly hypotonic solutions may cause cellular water influx, swelling, and hemolysis, particularly with rapid infusion, peripheral access, or contact with blood products. Review solution composition, dextrose concentration, electrolytes, final volume, infusion rate, access route, and institutional protocol before infusing."],[" mg/mL de gluconato de cálcio na solução. Esse valor está acima de 50 mg/mL, concentração máxima descrita para bolus diluído, e é inadequado como referência para infusão contínua. Para ficar em até 50 mg/mL, o volume total da solução precisaria ser de pelo menos "," mg/mL of calcium gluconate in solution. This exceeds 50 mg/mL, the maximum concentration described for a diluted bolus, and is unsuitable as a reference for continuous infusion. To remain at or below 50 mg/mL, total solution volume would need to be at least "],["% exigem revisão da osmolaridade, glicemia, compatibilidade, velocidade de infusão e via de acesso; em geral, evitar acesso periférico de rotina e considerar acesso central ou umbilical com ponta central confirmada conforme protocolo institucional.","% require review of osmolarity, glucose levels, compatibility, infusion rate, and vascular access; generally avoid routine peripheral access and consider central or umbilical access with confirmed central tip position per institutional protocol."],["Modo precisão ativado para peso < 1,5 kg: os volumes de NaCl, KCl e gluconato de cálcio são exibidos com 2 casas decimais para reduzir erro proporcional por arredondamento. O volume base glicosado por etapa permanece com 1 casa decimal.","Precision mode enabled for weight < 1.5 kg: NaCl, KCl, and calcium gluconate volumes are displayed with 2 decimal places to reduce proportional rounding error. The dextrose base volume per stage remains at 1 decimal place."],[" Esse valor não corresponde ao volume de gluconato de cálcio. Revisar dose, volume final, velocidade de infusão, cálcio sérico/ionizado, compatibilidades, risco de extravasamento, via de infusão e protocolo institucional."," This value does not represent calcium gluconate volume. Review dose, final volume, infusion rate, serum/ionized calcium, compatibility, extravasation risk, access route, and institutional protocol."],[" mg/mL de gluconato de cálcio na solução. Para infusão contínua, referências de bula descrevem diluição usual até 10 mg/mL. Para ficar em até 10 mg/mL, o volume total da solução precisaria ser de pelo menos "," mg/mL of calcium gluconate in solution. For continuous infusion, labeling describes usual dilution to 10 mg/mL. To remain at or below 10 mg/mL, total solution volume would need to be at least "],[" Esse valor não corresponde ao volume de NaCl. Revisar indicação, sódio sérico, volume final, número de etapas, osmolaridade final, velocidade de infusão, via de infusão e protocolo institucional."," This value does not represent the volume of NaCl. Review indication, serum sodium, final volume, stage count, final osmolarity, infusion rate, access route, and institutional protocol."],[" Esse valor não corresponde ao volume de KCl. Revisar dose de K, volume final, número de etapas, velocidade de infusão, monitorização, via de infusão e protocolo institucional."," This value does not represent the volume of KCl. Review potassium dose, final volume, stage count, infusion rate, monitoring, access route, and institutional protocol."],[" mL por etapa, mas isso ultrapassa o limite máximo permitido para o volume hídrico total. Revisar concentração desejada, soros selecionados, número de etapas e prescrição."," mL per stage, but this exceeds the permitted total fluid volume. Review desired concentration, selected solutions, stage count, and prescription."],["Volume base SG por etapa igual a zero. A etapa calculada ficou composta apenas por eletrólitos; revisar a adequação do volume final, osmolaridade e segurança da infusão.","Dextrose base volume per stage is zero. The calculated stage contains only electrolytes; review the final volume, osmolarity, and infusion safety."],[" mg/kg/min. Revisar glicemia, idade gestacional, dia de vida, necessidade metabólica, concentração de glicose, volume, velocidade de infusão e protocolo institucional."," mg/kg/min. Review glucose levels, gestational age, postnatal day, metabolic needs, dextrose concentration, volume, infusion rate, and institutional protocol."],[" Mantendo a mesma concentração de glicose desejada e as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos "," Keeping the desired dextrose concentration and electrolyte loads unchanged, the estimated total solution volume would need to be at least "],[" mg/kg/min. Correlacionar com glicemia, prematuridade, dia de vida, necessidade metabólica, concentração de glicose, volume e segurança da infusão."," mg/kg/min. Correlate with glucose levels, prematurity, postnatal day, metabolic needs, dextrose concentration, volume, and infusion safety."],[" mEq/L. Para diluir a carga de sódio prescrita até a referência isotônica de 154 mEq/L, o volume total da solução precisaria ser de pelo menos "," mEq/L. To dilute the prescribed sodium load to the 154 mEq/L isotonic reference, total solution volume would need to be at least "],[" Revisar concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão, compatibilidades e protocolo institucional."," Review dextrose concentration, electrolytes, final volume, infusion rate, access route, compatibility, and institutional protocol."],[" mL. Para manter a exibição com 1 casa decimal e tornar a mistura operacionalmente representável, o volume base foi aumentado de "," mL. To preserve display with one decimal place and make the mixture operationally representable, base volume was increased from "],[" Mantendo a mesma concentração de glicose desejada, não há volume total finito capaz de reduzir a osmolaridade estimada até "," Keeping the same desired dextrose concentration, no finite total volume can reduce the estimated osmolarity to "],[" mEq/L. Para diluir a dose de potássio prescrita até 40 mEq/L, o volume total da solução precisaria ser de pelo menos "," mEq/L. To dilute the prescribed potassium dose to 40 mEq/L, the total solution volume would need to be at least "],["%. Revisar osmolaridade final, sítio venoso, risco de flebite/extravasamento, glicemia e protocolo institucional.","%. Review final osmolarity, venous site, phlebitis/extravasation risk, glucose levels, and institutional protocol."],["Preparo por etapas de Hidratação Venosa Neonatal com mistura de soluções e cálculo da Taxa de Infusão de Glicose","Stage-by-stage preparation of neonatal IV fluids, solution mixing, and glucose infusion rate calculation"],[" Mantendo as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos "," Keeping electrolyte loads unchanged, the estimated total solution volume would need to be at least "],[", para atingir essa referência. Esse valor é uma estimativa físico-química e não corresponde ao volume de ",", to reach this reference. This is a physicochemical estimate and does not represent the volume of "],[" Não foi possível estimar com segurança o volume mínimo apenas a partir da osmolaridade calculada."," The minimum volume could not be safely estimated based on calculated osmolarity alone."],["O volume mínimo para tornar a mistura glicosada operacional com 1 casa decimal seria ","The minimum volume required to make the dextrose mixture operational with one decimal place would be "],["A prescrição da hidratação será montada automaticamente conforme os cálculos atuais.","The fluid prescription will be assembled automatically based on current calculations."],[" mOsm/L; seria necessário reduzir a concentração de glicose e/ou a carga de solutos."," mOsm/L; the dextrose concentration and/or solute load would need to be reduced."],["Revise o campo indicado. A prescrição anterior não corresponde aos dados em edição.","Review the indicated field. The previous prescription does not correspond to the data being edited."],["Dados alterados. Confirme o campo ou use Calcular para atualizar os resultados.","Data changed. Confirm the field or select Calculate to update the results."],["Volume base glicosado aumentado automaticamente: a mistura calculada tinha","Dextrose base volume automatically increased: the calculated mixture had"],["Gluconato de cálcio muito concentrado: concentração final estimada de","Highly concentrated calcium gluconate: estimated final concentration of"],["A TIG calculada gerou concentração fora da faixa possível (0% a 50%).","The calculated glucose infusion rate yielded an impossible concentration (0% to 50%)."],["Osmolaridade reduzida / solução hipotônica: osmolaridade estimada de","Low osmolarity / hypotonic solution: estimated osmolarity of"],["Etapas devem ser uma das opções permitidas: 1, 2, 3, 4, 6, 8 ou 12.","Stages must be one of the permitted options: 1, 2, 3, 4, 6, 8, or 12."],["Concentração desejada deve estar entre os dois soros (inclusive).","Desired concentration must lie between the two solutions (inclusive)."],["Gluconato de cálcio concentrado: concentração final estimada de","Concentrated calcium gluconate: estimated final concentration of"],[" mL por etapa. A taxa hídrica total e a TIG foram recalculadas."," mL per stage. Total fluid rate and glucose infusion rate were recalculated."],["Volume total da etapa menor que a soma bruta dos eletrólitos.","Total stage volume is below the sum of undiluted electrolyte volumes."],["Os soros glicosados permitidos são: 0%, 5%, 10%, 25% e 50%.","Permitted dextrose solutions are: 0%, 5%, 10%, 25%, and 50%."],["Osmolaridade limítrofe/elevada: osmolaridade estimada de","Borderline/elevated osmolarity: estimated osmolarity of"],["Concentração desejada fora do intervalo entre os soros.","Desired concentration is outside the interval between solutions."],["Os volumes dos soros não podem exceder o volume base.","Solution volumes cannot exceed the base volume."],["Campo editável para recálculo inverso da prescrição.","Editable field for reverse prescription calculation."],["Potássio elevado: concentração final estimada de","Elevated potassium: estimated final concentration of"],["Osmolaridade aumentada: osmolaridade estimada de","Elevated osmolarity: estimated osmolarity of"],["Peso < 0,3 kg não suportado por esta ferramenta.","Weight < 0.3 kg is not supported by this tool."],["Peso > 20 kg não suportado por esta ferramenta.","Weight > 20 kg is not supported by this tool."],["O 1º soro deve ter concentração menor que o 2º.","The first solution must have a lower concentration than the second."],["Glicose acima de 10%: concentração desejada de","Dextrose above 10%: desired concentration of"],[" mOsm/L, abaixo da referência conservadora de "," mOsm/L, below the conservative reference of "],["Sódio elevado: concentração final estimada de","Elevated sodium: estimated final concentration of"],["Glicose concentrada: concentração desejada de","Concentrated dextrose: desired concentration of"],[" mOsm/L, acima da referência conservadora de "," mOsm/L, above the conservative reference of "],[" mEq/L, acima da referência conservadora de "," mEq/L, above the conservative reference of "],["Informe o Peso de Cálculo antes de calcular.","Enter the calculation weight before calculating."],["Complete o número após o separador decimal.","Complete the number after the decimal separator."],[" mOsm/L, acima da referência de alerta de "," mOsm/L, above the alert reference of "],["Volumes dos soros não podem ser negativos.","Solution volumes cannot be negative."],["Aviso Legal e Isenção de Responsabilidade","Legal Disclaimer and Limitation of Liability"],["glicose, NaCl, KCl ou gluconato de cálcio","dextrose, NaCl, KCl, or calcium gluconate"],[" mEq/L, acima da referência isotônica de "," mEq/L, above the isotonic reference of "],["Valores clínicos não podem ser negativos.","Clinical values cannot be negative."],["Selecione o texto e copie manualmente.","Select the text and copy it manually."],["A mistura resultou em volume negativo.","The mixture produced a negative volume."],["Informe um número válido neste campo.","Enter a valid number in this field."],["mg/kg/dia de gluconato de cálcio 10%","mg/kg/day of calcium gluconate 10%"],["Campo apenas de exibição automática.","Automatic display-only field."],["Número de Etapas","Number of stages/interval in hours"],["Campo editável com cálculo reverso.","Editable field with reverse calculation."],["Gluconato de cálcio 10% por etapa","Calcium gluconate 10% per stage"],["Campo editável de entrada direta.","Editable direct-entry field."],["mL/kg/dia de volume hídrico total","mL/kg/day of total fluid volume"],["Mistura de Soluções Glicosadas","Dextrose Solution Mixing"],["Cálcio (gluconato de cálcio 10%)","Calcium (calcium gluconate 10%)"],["NaCl, KCl ou gluconato de cálcio","NaCl, KCl, or calcium gluconate"],["Volumes não podem ser negativos.","Volumes cannot be negative."],["Volume base glicosado por etapa","Dextrose base volume per stage"],["Concentração do 1º soro (menor)","Concentration of 1st solution (lower)"],["Concentração do 2º soro (maior)","Concentration of 2nd solution (higher)"],[" com volume positivo menor que "," with a positive volume below "],["Volume base da etapa inválido.","Invalid stage base volume."],["Cálculo de Hidratação Venosa","Intravenous Fluid Calculation"],["AJUSTE AUTOMÁTICO DA MISTURA","AUTOMATIC MIXTURE ADJUSTMENT"],["💧Hidratação Venosa Neonatal","💧Neonatal Intravenous Fluid Therapy"],["Ocorreu um erro inesperado.","An unexpected error occurred."],["Aguardando cálculo válido.","Waiting for valid calculation."],["Calculado automaticamente.","Calculated automatically."],["Horas por etapa inválidas.","Invalid hours per stage."],["Parâmetros de Entrada","Input Parameters"],["Prescrição por Etapa","Prescription per Stage"],["Prescrição atualizada.","Prescription updated."],["Concentração desejada","Desired concentration"],["Volume total da etapa","Total volume per stage"],["Velocidade de infusão","Infusion rate"],["Osmolaridade estimada","Estimated osmolarity"],["0% (Água destilada)","0% (Distilled water)"],["Aguardando cálculo.","Waiting for calculation."],["Cálculo atualizado.","Calculation updated."],["Taxa hídrica total","Total fluid rate"],["Potássio (KCl 10%)","Potassium (KCl 10%)"],["TIG muito elevada:","Very high glucose infusion rate:"],["Erro de validação","Validation error"],["Volume do 1º soro","Volume of 1st solution"],["Volume do 2º soro","Volume of 2nd solution"],["KCl 10% por etapa","KCl 10% per stage"],["Copiar","Copy"],["Gerar","Generate"],["Desenvolvido por","Developed by"],["ALERTAS CLÍNICOS","CLINICAL ALERTS"],[", equivalente a ",", equivalent to "],["Peso de cálculo","Calculation weight"],["Tempo por etapa","Time per stage"],["Gluconato de Ca","Calcium gluconate"],["NaCl por etapa","NaCl per stage"],["Volume nas 24h","24-hour volume"],["Água destilada","Distilled water"],["Volume Total =","Total Volume ="],["Prescrição","Prescription"],["Taxa hídrica","Fluid rate"],["Sódio (NaCl)","Sodium (NaCl)"],["Limpar Dados","Clear Data"],["Limpar dados","Clear data"],["Texto limpo.","Text cleared."],["etapas/dia ·","stages/day ·"],["mg/kg/minuto","mg/kg/minute"],["mL por etapa","mL per stage"],["TIG elevada:","High glucose infusion rate:"],["Referências","References"],["h por etapa","h per stage"],["etapas/dia","stages/day"],["Infundir a","Infuse at"],["mL/hora de","mL/hour over"],["% glicose","% dextrose"],["✓ Copiado","✓ Copied"],[" mL para "," mL to "],["Calcular","Calculate"],["ml/hora","mL/hour"],["Idioma","Language"],["Limpar prescrição","Clear prescription"],["Limpar","Clear"],["horas","hours"],["S.G. ","Dextrose "]];
+var compatibilityMap=new Map(compatibilityRows);
+var compatibilityPattern=new RegExp(compatibilityRows.map(function(p){return p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'),'g');
+function t(key, requestedLanguage){
+ var locale=requestedLanguage||language;
+ var nativeText=nativeByLanguage[locale];
+ if(nativeText&&Object.prototype.hasOwnProperty.call(nativeText,key))return nativeText[key];
+ if(locale==='en-US'&&Object.prototype.hasOwnProperty.call(englishResources,key))return englishResources[key];
+ if(Object.prototype.hasOwnProperty.call(original,key))return original[key];
+ var legacyMatch=/^legacy_(\d{3})$/.exec(key);
+ var legacyPair=legacyMatch&&compatibilityRows[Number(legacyMatch[1])-1];
+ return legacyPair?legacyPair[requestedLanguage==='en-US'?1:0]:'';
 }
-function error(key){
-  var e=new Error(original[key]||''); e.hvneoResourceKey=key; e.hvneoResourceArgs=[]; return e;
+function f(key,args){
+ var values=Array.isArray(args)?args:[];
+ return t(key).replace(/%%|%([1-9][0-9]*)\$s/g,function(token,n){if(token==='%%')return '%';var i=Number(n)-1;return i<values.length?String(typeof values[i]==='function'?values[i]():values[i]):token;});
 }
-function errorWithOriginal(key,args,originalText){
-  var e=new Error(originalText); e.hvneoResourceKey=key; e.hvneoResourceArgs=Array.isArray(args)?args:[]; return e;
-}
+function error(key){var e=new Error(original[key]||'');e.hvneoResourceKey=key;e.hvneoResourceArgs=[];return e;}
+function errorWithOriginal(key,args,originalText){var e=new Error(originalText);e.hvneoResourceKey=key;e.hvneoResourceArgs=Array.isArray(args)?args:[];return e;}
 function errorText(value){
-  if(value && typeof value==='object' && typeof value.hvneoResourceKey==='string'){
-    return f(value.hvneoResourceKey,value.hvneoResourceArgs);
-  }
-  return typeof value==='string'?value:(value&&value.message?String(value.message):String(value||''));
+ if(typeof value==='function')return value();
+ if(value&&typeof value==='object'&&typeof value.hvneoResourceKey==='string')return f(value.hvneoResourceKey,value.hvneoResourceArgs);
+ return typeof value==='string'?value:(value&&value.message?String(value.message):String(value||''));
 }
 function apply(){
-  document.querySelectorAll('[data-hvneo-l10n]').forEach(function(node){
-    var key=node.getAttribute('data-hvneo-l10n'); if(Object.prototype.hasOwnProperty.call(original,key)) node.textContent=t(key);
-  });
-  ['placeholder','title','aria-label','alt'].forEach(function(name){
-    document.querySelectorAll('[data-hvneo-l10n-'+name+']').forEach(function(node){
-      var key=node.getAttribute('data-hvneo-l10n-'+name);if(Object.prototype.hasOwnProperty.call(original,key))node.setAttribute(name,t(key));
-    });
-  });
+ document.querySelectorAll('[data-hvneo-l10n]').forEach(function(node){var key=node.getAttribute('data-hvneo-l10n');if(Object.prototype.hasOwnProperty.call(original,key))node.textContent=t(key);});
+ ['placeholder','title','aria-label','alt'].forEach(function(name){document.querySelectorAll('[data-hvneo-l10n-'+name+']').forEach(function(node){var key=node.getAttribute('data-hvneo-l10n-'+name);if(Object.prototype.hasOwnProperty.call(original,key))node.setAttribute(name,t(key));});});
 }
-window.HvNeoAndroidI18n={
- t:t,
- f:f,
- error:error,
- errorWithOriginal:errorWithOriginal,
- errorText:errorText,
- apply:apply,
- setResources:function(messages){
-   if(!messages||typeof messages!=='object'||Array.isArray(messages))return;
-   Object.keys(original).forEach(function(k){if(typeof messages[k]==='string'&&messages[k].length<16000)nativeText[k]=messages[k];});
-   apply();
-   window.dispatchEvent(new Event("hvneo-native-resources-updated"));
- }
-};
+function notify(){apply();window.dispatchEvent(new Event('hvneo-native-resources-updated'));}
+function setLanguage(lang){if(lang==='en')lang='en-US';if(lang!=='pt-BR'&&lang!=='en-US')return;language=lang;document.documentElement.lang=lang;notify();}
+function translate(value){var source=String(value==null?'':value);return language==='en-US'?source.replace(compatibilityPattern,function(m){return compatibilityMap.get(m)||m;}):source;}
+window.HvNeoAndroidI18n={t:t,f:f,error:error,errorWithOriginal:errorWithOriginal,errorText:errorText,apply:apply,get lang(){return language;},translate:translate,presentPrescription:function(source){return source;},setLanguage:setLanguage,setResources:function(messages){
+ if(!messages||typeof messages!=='object'||Array.isArray(messages))return;
+ var nativeText=nativeByLanguage[language]||(nativeByLanguage[language]=Object.create(null));
+ Object.keys(original).forEach(function(k){if(typeof messages[k]==='string'&&messages[k].length<16000)nativeText[k]=messages[k];});notify();
+}};
+window.HvNeoLanguage=window.HvNeoAndroidI18n;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
 })();</script></head>
 <body>
@@ -820,6 +858,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <span class="error-toast-message" id="errorToastMessage"></span>
 </div>
 </div>
+<nav class="language-flags">
+      <button type="button" data-language="pt-BR" data-hvneo-language="pt-BR" aria-label="Português" data-hvneo-l10n-aria-label="static_007" aria-pressed="true"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path fill="#009B3A" d="M0 0h20v14H0z"/><path fill="#FFDF00" d="M1.7 7 10 1.7 18.3 7 10 12.3Z"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path fill="#fff" d="M6.6 6.1Q10.2 5.7 13.4 8.2L13.1 8.9Q10 6.4 6.5 6.8Z"/><polygon fill="#fff" points="10.000,9.070 10.040,9.194 10.171,9.194 10.065,9.271 10.106,9.396 10.000,9.319 9.894,9.396 9.935,9.271 9.829,9.194 9.960,9.194"/><polygon fill="#fff" points="7.400,7.150 7.434,7.254 7.543,7.254 7.454,7.318 7.488,7.421 7.400,7.357 7.312,7.421 7.346,7.318 7.257,7.254 7.366,7.254"/><polygon fill="#fff" points="8.100,8.080 8.127,8.163 8.214,8.163 8.144,8.214 8.171,8.297 8.100,8.246 8.029,8.297 8.056,8.214 7.986,8.163 8.073,8.163"/><polygon fill="#fff" points="8.600,8.870 8.629,8.960 8.724,8.960 8.647,9.015 8.676,9.105 8.600,9.050 8.524,9.105 8.553,9.015 8.476,8.960 8.571,8.960"/><polygon fill="#fff" points="9.300,8.270 9.329,8.360 9.424,8.360 9.347,8.415 9.376,8.505 9.300,8.450 9.224,8.505 9.253,8.415 9.176,8.360 9.271,8.360"/><polygon fill="#fff" points="10.600,8.370 10.629,8.460 10.724,8.460 10.647,8.515 10.676,8.605 10.600,8.550 10.524,8.605 10.553,8.515 10.476,8.460 10.571,8.460"/><polygon fill="#fff" points="11.500,8.580 11.527,8.663 11.614,8.663 11.544,8.714 11.571,8.797 11.500,8.746 11.429,8.797 11.456,8.714 11.386,8.663 11.473,8.663"/><polygon fill="#fff" points="12.400,7.740 12.436,7.851 12.552,7.851 12.458,7.919 12.494,8.029 12.400,7.961 12.306,8.029 12.342,7.919 12.248,7.851 12.364,7.851"/><polygon fill="#fff" points="11.800,8.980 11.827,9.063 11.914,9.063 11.844,9.114 11.871,9.197 11.800,9.146 11.729,9.197 11.756,9.114 11.686,9.063 11.773,9.063"/><polygon fill="#fff" points="12.700,6.970 12.729,7.060 12.824,7.060 12.747,7.115 12.776,7.205 12.700,7.150 12.624,7.205 12.653,7.115 12.576,7.060 12.671,7.060"/><polygon fill="#fff" points="10.300,7.670 10.329,7.760 10.424,7.760 10.347,7.815 10.376,7.905 10.300,7.850 10.224,7.905 10.253,7.815 10.176,7.760 10.271,7.760"/><polygon fill="#fff" points="11.700,5.270 11.729,5.360 11.824,5.360 11.747,5.415 11.776,5.505 11.700,5.450 11.624,5.505 11.653,5.415 11.576,5.360 11.671,5.360"/></svg></button>
+      <button type="button" data-language="en-US" data-hvneo-language="en-US" aria-label="English" data-hvneo-l10n-aria-label="static_008" aria-pressed="false"><svg viewBox="0 0 190 100" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h190v100H0z"/><rect x="0" y="0.00000" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="15.38462" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="30.76923" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="46.15385" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="61.53846" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="76.92308" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="92.30769" width="190" height="7.69231" fill="#B31942"/><path fill="#0A3161" d="M0 0h76v53.846H0z"/><polygon fill="#fff" points="6.333,2.885 6.895,4.612 8.711,4.612 7.242,5.680 7.803,7.407 6.333,6.340 4.864,7.407 5.425,5.680 3.956,4.612 5.772,4.612"/><polygon fill="#fff" points="19.000,2.885 19.561,4.612 21.378,4.612 19.908,5.680 20.469,7.407 19.000,6.340 17.531,7.407 18.092,5.680 16.622,4.612 18.439,4.612"/><polygon fill="#fff" points="31.667,2.885 32.228,4.612 34.044,4.612 32.575,5.680 33.136,7.407 31.667,6.340 30.197,7.407 30.758,5.680 29.289,4.612 31.105,4.612"/><polygon fill="#fff" points="44.333,2.885 44.895,4.612 46.711,4.612 45.242,5.680 45.803,7.407 44.333,6.340 42.864,7.407 43.425,5.680 41.956,4.612 43.772,4.612"/><polygon fill="#fff" points="57.000,2.885 57.561,4.612 59.378,4.612 57.908,5.680 58.469,7.407 57.000,6.340 55.531,7.407 56.092,5.680 54.622,4.612 56.439,4.612"/><polygon fill="#fff" points="69.667,2.885 70.228,4.612 72.044,4.612 70.575,5.680 71.136,7.407 69.667,6.340 68.197,7.407 68.758,5.680 67.289,4.612 69.105,4.612"/><polygon fill="#fff" points="12.667,8.269 13.228,9.997 15.044,9.997 13.575,11.064 14.136,12.792 12.667,11.724 11.197,12.792 11.758,11.064 10.289,9.997 12.105,9.997"/><polygon fill="#fff" points="25.333,8.269 25.895,9.997 27.711,9.997 26.242,11.064 26.803,12.792 25.333,11.724 23.864,12.792 24.425,11.064 22.956,9.997 24.772,9.997"/><polygon fill="#fff" points="38.000,8.269 38.561,9.997 40.378,9.997 38.908,11.064 39.469,12.792 38.000,11.724 36.531,12.792 37.092,11.064 35.622,9.997 37.439,9.997"/><polygon fill="#fff" points="50.667,8.269 51.228,9.997 53.044,9.997 51.575,11.064 52.136,12.792 50.667,11.724 49.197,12.792 49.758,11.064 48.289,9.997 50.105,9.997"/><polygon fill="#fff" points="63.333,8.269 63.895,9.997 65.711,9.997 64.242,11.064 64.803,12.792 63.333,11.724 61.864,12.792 62.425,11.064 60.956,9.997 62.772,9.997"/><polygon fill="#fff" points="6.333,13.654 6.895,15.381 8.711,15.381 7.242,16.449 7.803,18.176 6.333,17.109 4.864,18.176 5.425,16.449 3.956,15.381 5.772,15.381"/><polygon fill="#fff" points="19.000,13.654 19.561,15.381 21.378,15.381 19.908,16.449 20.469,18.176 19.000,17.109 17.531,18.176 18.092,16.449 16.622,15.381 18.439,15.381"/><polygon fill="#fff" points="31.667,13.654 32.228,15.381 34.044,15.381 32.575,16.449 33.136,18.176 31.667,17.109 30.197,18.176 30.758,16.449 29.289,15.381 31.105,15.381"/><polygon fill="#fff" points="44.333,13.654 44.895,15.381 46.711,15.381 45.242,16.449 45.803,18.176 44.333,17.109 42.864,18.176 43.425,16.449 41.956,15.381 43.772,15.381"/><polygon fill="#fff" points="57.000,13.654 57.561,15.381 59.378,15.381 57.908,16.449 58.469,18.176 57.000,17.109 55.531,18.176 56.092,16.449 54.622,15.381 56.439,15.381"/><polygon fill="#fff" points="69.667,13.654 70.228,15.381 72.044,15.381 70.575,16.449 71.136,18.176 69.667,17.109 68.197,18.176 68.758,16.449 67.289,15.381 69.105,15.381"/><polygon fill="#fff" points="12.667,19.038 13.228,20.766 15.044,20.766 13.575,21.834 14.136,23.561 12.667,22.493 11.197,23.561 11.758,21.834 10.289,20.766 12.105,20.766"/><polygon fill="#fff" points="25.333,19.038 25.895,20.766 27.711,20.766 26.242,21.834 26.803,23.561 25.333,22.493 23.864,23.561 24.425,21.834 22.956,20.766 24.772,20.766"/><polygon fill="#fff" points="38.000,19.038 38.561,20.766 40.378,20.766 38.908,21.834 39.469,23.561 38.000,22.493 36.531,23.561 37.092,21.834 35.622,20.766 37.439,20.766"/><polygon fill="#fff" points="50.667,19.038 51.228,20.766 53.044,20.766 51.575,21.834 52.136,23.561 50.667,22.493 49.197,23.561 49.758,21.834 48.289,20.766 50.105,20.766"/><polygon fill="#fff" points="63.333,19.038 63.895,20.766 65.711,20.766 64.242,21.834 64.803,23.561 63.333,22.493 61.864,23.561 62.425,21.834 60.956,20.766 62.772,20.766"/><polygon fill="#fff" points="6.333,24.423 6.895,26.150 8.711,26.150 7.242,27.218 7.803,28.946 6.333,27.878 4.864,28.946 5.425,27.218 3.956,26.150 5.772,26.150"/><polygon fill="#fff" points="19.000,24.423 19.561,26.150 21.378,26.150 19.908,27.218 20.469,28.946 19.000,27.878 17.531,28.946 18.092,27.218 16.622,26.150 18.439,26.150"/><polygon fill="#fff" points="31.667,24.423 32.228,26.150 34.044,26.150 32.575,27.218 33.136,28.946 31.667,27.878 30.197,28.946 30.758,27.218 29.289,26.150 31.105,26.150"/><polygon fill="#fff" points="44.333,24.423 44.895,26.150 46.711,26.150 45.242,27.218 45.803,28.946 44.333,27.878 42.864,28.946 43.425,27.218 41.956,26.150 43.772,26.150"/><polygon fill="#fff" points="57.000,24.423 57.561,26.150 59.378,26.150 57.908,27.218 58.469,28.946 57.000,27.878 55.531,28.946 56.092,27.218 54.622,26.150 56.439,26.150"/><polygon fill="#fff" points="69.667,24.423 70.228,26.150 72.044,26.150 70.575,27.218 71.136,28.946 69.667,27.878 68.197,28.946 68.758,27.218 67.289,26.150 69.105,26.150"/><polygon fill="#fff" points="12.667,29.808 13.228,31.535 15.044,31.535 13.575,32.603 14.136,34.330 12.667,33.263 11.197,34.330 11.758,32.603 10.289,31.535 12.105,31.535"/><polygon fill="#fff" points="25.333,29.808 25.895,31.535 27.711,31.535 26.242,32.603 26.803,34.330 25.333,33.263 23.864,34.330 24.425,32.603 22.956,31.535 24.772,31.535"/><polygon fill="#fff" points="38.000,29.808 38.561,31.535 40.378,31.535 38.908,32.603 39.469,34.330 38.000,33.263 36.531,34.330 37.092,32.603 35.622,31.535 37.439,31.535"/><polygon fill="#fff" points="50.667,29.808 51.228,31.535 53.044,31.535 51.575,32.603 52.136,34.330 50.667,33.263 49.197,34.330 49.758,32.603 48.289,31.535 50.105,31.535"/><polygon fill="#fff" points="63.333,29.808 63.895,31.535 65.711,31.535 64.242,32.603 64.803,34.330 63.333,33.263 61.864,34.330 62.425,32.603 60.956,31.535 62.772,31.535"/><polygon fill="#fff" points="6.333,35.192 6.895,36.920 8.711,36.920 7.242,37.987 7.803,39.715 6.333,38.647 4.864,39.715 5.425,37.987 3.956,36.920 5.772,36.920"/><polygon fill="#fff" points="19.000,35.192 19.561,36.920 21.378,36.920 19.908,37.987 20.469,39.715 19.000,38.647 17.531,39.715 18.092,37.987 16.622,36.920 18.439,36.920"/><polygon fill="#fff" points="31.667,35.192 32.228,36.920 34.044,36.920 32.575,37.987 33.136,39.715 31.667,38.647 30.197,39.715 30.758,37.987 29.289,36.920 31.105,36.920"/><polygon fill="#fff" points="44.333,35.192 44.895,36.920 46.711,36.920 45.242,37.987 45.803,39.715 44.333,38.647 42.864,39.715 43.425,37.987 41.956,36.920 43.772,36.920"/><polygon fill="#fff" points="57.000,35.192 57.561,36.920 59.378,36.920 57.908,37.987 58.469,39.715 57.000,38.647 55.531,39.715 56.092,37.987 54.622,36.920 56.439,36.920"/><polygon fill="#fff" points="69.667,35.192 70.228,36.920 72.044,36.920 70.575,37.987 71.136,39.715 69.667,38.647 68.197,39.715 68.758,37.987 67.289,36.920 69.105,36.920"/><polygon fill="#fff" points="12.667,40.577 13.228,42.304 15.044,42.304 13.575,43.372 14.136,45.099 12.667,44.032 11.197,45.099 11.758,43.372 10.289,42.304 12.105,42.304"/><polygon fill="#fff" points="25.333,40.577 25.895,42.304 27.711,42.304 26.242,43.372 26.803,45.099 25.333,44.032 23.864,45.099 24.425,43.372 22.956,42.304 24.772,42.304"/><polygon fill="#fff" points="38.000,40.577 38.561,42.304 40.378,42.304 38.908,43.372 39.469,45.099 38.000,44.032 36.531,45.099 37.092,43.372 35.622,42.304 37.439,42.304"/><polygon fill="#fff" points="50.667,40.577 51.228,42.304 53.044,42.304 51.575,43.372 52.136,45.099 50.667,44.032 49.197,45.099 49.758,43.372 48.289,42.304 50.105,42.304"/><polygon fill="#fff" points="63.333,40.577 63.895,42.304 65.711,42.304 64.242,43.372 64.803,45.099 63.333,44.032 61.864,45.099 62.425,43.372 60.956,42.304 62.772,42.304"/><polygon fill="#fff" points="6.333,45.961 6.895,47.689 8.711,47.689 7.242,48.757 7.803,50.484 6.333,49.416 4.864,50.484 5.425,48.757 3.956,47.689 5.772,47.689"/><polygon fill="#fff" points="19.000,45.961 19.561,47.689 21.378,47.689 19.908,48.757 20.469,50.484 19.000,49.416 17.531,50.484 18.092,48.757 16.622,47.689 18.439,47.689"/><polygon fill="#fff" points="31.667,45.961 32.228,47.689 34.044,47.689 32.575,48.757 33.136,50.484 31.667,49.416 30.197,50.484 30.758,48.757 29.289,47.689 31.105,47.689"/><polygon fill="#fff" points="44.333,45.961 44.895,47.689 46.711,47.689 45.242,48.757 45.803,50.484 44.333,49.416 42.864,50.484 43.425,48.757 41.956,47.689 43.772,47.689"/><polygon fill="#fff" points="57.000,45.961 57.561,47.689 59.378,47.689 57.908,48.757 58.469,50.484 57.000,49.416 55.531,50.484 56.092,48.757 54.622,47.689 56.439,47.689"/><polygon fill="#fff" points="69.667,45.961 70.228,47.689 72.044,47.689 70.575,48.757 71.136,50.484 69.667,49.416 68.197,50.484 68.758,48.757 67.289,47.689 69.105,47.689"/></svg></button>
+    </nav>
 <header class="hero" id="sectionHero">
 <h1><span aria-hidden="true" class="hvneo-title-icon">💧</span><span><span data-hvneo-l10n="static_003">Hidratação Venosa Neonatal</span></span></h1>
 <p><span data-hvneo-l10n="static_004">Preparo por etapas de Hidratação Venosa Neonatal com mistura de soluções e cálculo da Taxa de Infusão de Glicose</span></p>
@@ -827,7 +869,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="standard-top-actions header-controls">
 <button class="btn btn-reset" data-clear-top="true" form="formHidra" type="reset"><span data-hvneo-l10n="static_005">Limpar dados</span></button>
 <button class="btn btn-reset" id="btnSair" type="button"><span data-hvneo-l10n="static_006">Sair</span></button>
-<select aria-hidden="true" hidden="" id="hvneoLanguageSelect" style="display:none!important" tabindex="-1"><option data-hvneo-l10n="static_007" selected="" value="pt-BR">Português</option><option data-hvneo-l10n="static_008" value="en-US">English</option></select>
+
 </div>
 <form autocomplete="off" id="formHidra">
 <div class="wrapper">
@@ -839,7 +881,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="grid-2">
 <div class="campo">
 <label><span data-hvneo-l10n="static_012">Peso de cálculo</span></label>
-<input inputmode="decimal" maxlength="6" name="peso" type="text" value=""/>
+<input inputmode="decimal" maxlength="6" name="peso" type="text" value="" placeholder=""/>
 <span class="unidade"><span data-hvneo-l10n="static_013">kg</span></span>
 </div>
 <div class="campo">
@@ -1069,7 +1111,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </details>
 <a class="legal-disclaimer legal-policy-row" href="https://adaocouto.github.io/pp/" id="privacyPolicyLink" rel="noopener noreferrer"><span><span data-hvneo-l10n="static_093">Política de Privacidade</span></span><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"></path></svg></a>
 <a class="legal-disclaimer legal-policy-row" href="https://adaocouto.github.io/ts/" id="termsPolicyLink" rel="noopener noreferrer"><span><span data-hvneo-l10n="static_094">Termos de Serviço</span></span><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"></path></svg></a>
-<div class="hvneo-footer-row"><div class="signature-block"><strong><span data-hvneo-l10n="static_095">Desenvolvido por Adão L. L. Couto</span></strong><br/><span class="version-name">1.15.11.23</span></div><button aria-label="Voltar ao início" class="hvneo-up-arrow" data-hvneo-l10n-aria-label="attribute_011" data-hvneo-l10n-title="attribute_010" title="Voltar ao início" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div></div>
+<div class="hvneo-footer-row"><div class="signature-block"><strong><span data-hvneo-l10n="static_095">Desenvolvido por Adão L. L. Couto</span></strong><br/><span class="version-name">1.15.11.26</span></div><button aria-label="Voltar ao início" class="hvneo-up-arrow" data-hvneo-l10n-aria-label="attribute_011" data-hvneo-l10n-title="attribute_010" title="Voltar ao início" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div></div>
 <script id="hvneo-prescription-autoheight">
 (function () {
   'use strict';
@@ -1127,6 +1169,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         if (name === 'peso' && (numeric < 0.3 || numeric > 20)) return null;
         if (name === 'etapas' && [1,2,3,4,6,8,12].indexOf(numeric) === -1) return null;
         if (name === 'concso' && [1,2].indexOf(numeric) === -1) return null;
+        if (/[,.]$/.test(value.trim())) return null;
+        if (name === 'calcio' && !/^\d+$/.test(value.trim())) return null;
+        if ((name === 'sodio' || name === 'potassio') && !/^\d+(?:[,.]\d+)?$/.test(value.trim())) return null;
         if (numeric > 10000) return null;
       }
       return item;
@@ -1223,6 +1268,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   // ==========================================================
   var EPS = 1e-9;
   var MAX_WEIGHT_KG = 20;
+  var MAX_ELECTROLYTE_DOSE = 9.0;
+  var MAX_CALCIUM_DOSE = 900;
   var MAX_GLYCOSATED_BASE_VOLUME_PER_STAGE_ML = 500;
   var ALLOWED_STAGE_COUNTS = [1, 2, 3, 4, 6, 8, 12];
   var TOAST_DURATION_MS = 5000;
@@ -1251,6 +1298,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var state = null;
   var updating = false;
   var errorToastHideTimer = null;
+  var activeToastParts = [];
   var initialRawState = null;
   var UI_STATE = {
     pendingFields: {},
@@ -1270,8 +1318,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     etapas:      { path: "clinical.etapas", decimals: 0, role: "input-direto" },
     etapas2:     { path: "clinical.etapas", decimals: 0, role: "input-inverso" },
     volume:      { path: "clinical.volume", decimals: 2, role: "input-direto" },
-    sodio:       { path: "clinical.sodio", decimals: 2, role: "input-direto" },
-    potassio:    { path: "clinical.potassio", decimals: 2, role: "input-direto" },
+    sodio:       { path: "clinical.sodio", decimals: 1, role: "input-direto" },
+    potassio:    { path: "clinical.potassio", decimals: 1, role: "input-direto" },
     calcio:      { path: "clinical.calcio", decimals: 0, role: "input-direto" },
     concso:      { path: "clinical.concso", decimals: 0, role: "input-direto" },
 
@@ -1319,6 +1367,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   // Máscara neonatal progressiva: 1 -> 1; 12 -> 1,2; 1234 -> 1,234;
   // 12345 -> 12,345. Separador digitado explicitamente inicia a parte decimal.
+  function localNumberText(value) {
+    return String(value).replace(/[,.]/g, window.HvNeoAndroidI18n.lang === "en-US" ? "." : ",");
+  }
   function maskWeightInputValue(rawValue, explicitSeparator) {
     var raw = String(rawValue == null ? "" : rawValue).replace(/[^0-9,.]/g, "");
     if (!raw) return "";
@@ -1327,13 +1378,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if (pos !== -1) {
         var whole = raw.slice(0, pos).replace(/\D/g, "").replace(/^0+(?=\d)/, "") || "0";
         var decimal = raw.slice(pos + 1).replace(/\D/g, "").slice(0, 3);
-        return whole.slice(0, 2) + "," + decimal;
+        return localNumberText(whole.slice(0, 2) + "," + decimal);
       }
     }
     var digits = raw.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 5);
     if (digits.length <= 1) return digits;
-    if (digits.length <= 4) return digits.charAt(0) + "," + digits.slice(1);
-    return digits.slice(0, 2) + "," + digits.slice(2);
+    if (digits.length <= 4) return localNumberText(digits.charAt(0) + "," + digits.slice(1));
+    return localNumberText(digits.slice(0, 2) + "," + digits.slice(2));
   }
 
   function getMaskedWeightNumericValue(rawValue, explicitSeparator) {
@@ -1372,72 +1423,62 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   // Máscaras decimais simples por campo: nº de dígitos inteiros e decimais.
   // Durante a digitação, aceita apenas números e um separador decimal opcional (. ou ,).
   // Se o usuário começar por ponto/vírgula, interpreta como 0,.
-  // Sem separador digitado, insere a vírgula quando ultrapassa o limite de inteiros.
-  // Ex.: #,## -> 1; 12 -> 1,2; 123 -> 1,23.
-  // Ex.: ##,## -> 1; 12 -> 12; 123 -> 12,3; 1234 -> 12,34.
+  // Sem separador digitado, insere a vírgula ao completar o limite de inteiros.
+  // Ex.: #,## -> 1,; 12 -> 1,2; 123 -> 1,23.
+  // Ex.: ##,## -> 1; 12 -> 12,; 123 -> 12,3; 1234 -> 12,34.
   var DECIMAL_MASK_FIELDS = {
     volume:         { intDigits: 3, decDigits: 2 }, // ###.##
-    sodio:          { intDigits: 2, decDigits: 2 }, // ##.##
-    potassio:       { intDigits: 2, decDigits: 2 }, // ##.##
-    calcio:         { intDigits: 4, decDigits: 0 }, // #### (sem casa decimal)
+    sodio:          { intDigits: 1, decDigits: 1 },
+    potassio:       { intDigits: 1, decDigits: 1 },
+    calcio:         { intDigits: 3, decDigits: 0 },
     volumetotal:    { intDigits: 3, decDigits: 2 }, // ###.##
-    sodiototal:     { intDigits: 2, decDigits: 2 }, // ##.##
-    potassiototal:  { intDigits: 2, decDigits: 2 }, // ##.##
-    calciototal:    { intDigits: 2, decDigits: 2 }, // ##.##
-    volt:           { intDigits: 3, decDigits: 2 }, // ###.##
-    mlhora:         { intDigits: 2, decDigits: 2 }, // ##.##
-    volume1:        { intDigits: 3, decDigits: 2 }, // ###.##
+    sodiototal:     { intDigits: 3, decDigits: 2 },
+    potassiototal:  { intDigits: 3, decDigits: 2 },
+    calciototal:    { intDigits: 3, decDigits: 2 },
+    volt:           { intDigits: 4, decDigits: 2 },
+    mlhora:         { intDigits: 3, decDigits: 2 },
+    volume1:        { intDigits: 4, decDigits: 1 },
     volume2:        { intDigits: 3, decDigits: 2 }, // ###.##
     volume3:        { intDigits: 3, decDigits: 2 }, // ###.##
-    cd:             { intDigits: 2, decDigits: 2 }, // ##.##
+    cd:             { intDigits: 2, decDigits: 1 },
     vs1:            { intDigits: 3, decDigits: 2 }, // ###.##
     vs2:            { intDigits: 3, decDigits: 2 }, // ###.##
     tig:            { intDigits: 2, decDigits: 2 }  // ##.##
   };
 
-  function maskDecimalInputValue(rawValue, intDigits, decDigits) {
-    var maxIntegerDigits = Math.max(0, intDigits);
-    var maxDecimalDigits = Math.max(0, decDigits);
-    var value = String(rawValue == null ? "" : rawValue);
-
-    // Campo sem casa decimal: mantém apenas dígitos inteiros.
-    if (maxDecimalDigits <= 0) {
-      return value.replace(/\D/g, "").slice(0, maxIntegerDigits);
+  // Reject only sequential excess fraction digits; literal paste and manual
+  // separator relocation keep their existing confirmation rules.
+  function exceedsSequentialFraction(name, candidate, session) {
+    var match = String(candidate).match(/^[-−]?\d*[,.](\d*)$/);
+    if (!match) return false;
+    if (name === "peso" || name === "peso1") {
+      // Preserve the authorized implicit fifth-digit shift on append only.
+      // An explicit separator or an insertion within the fraction must not
+      // replace an existing digit or move the separator to fit a fourth place.
+      if (match[1].length <= 3) return false;
+      if (session.weightExplicitSeparator || session.beforeStart < session.beforeValue.length) return true;
+      return match[0].replace(/\D/g, "").length > 5;
     }
+    var spec = DECIMAL_MASK_FIELDS[name];
+    return !!spec && spec.decDigits > 0 && match[1].length > spec.decDigits;
+  }
 
-    var firstSeparatorIndex = value.search(/[,.]/);
+  function sequentialDigitEvent(event) {
+    return /^(insertText|insertCompositionText)$/.test(event.inputType || "") &&
+      typeof event.data === "string" && /^\d$/.test(event.data);
+  }
 
-    // Quando o usuário digita vírgula/ponto explicitamente, respeita a posição manual do separador.
-    // "," ou "." no início viram "0,".
-    // Após o separador, aceita somente as casas decimais restantes da máscara.
-    // Ex.: ##,## -> "1,2" mantém "1,2" e aceita só mais 1 dígito; "1,234" vira "1,23".
-    if (firstSeparatorIndex !== -1) {
-      var rawIntegerPart = value.slice(0, firstSeparatorIndex).replace(/\D/g, "");
-      var rawDecimalPart = value.slice(firstSeparatorIndex + 1).replace(/\D/g, "");
-      var integerPart = rawIntegerPart === "" ? "0" : rawIntegerPart.slice(0, maxIntegerDigits);
-      var decimalPart = rawDecimalPart.slice(0, maxDecimalDigits);
-
-      return integerPart + "," + decimalPart;
-    }
-
-    var maxDigits = maxIntegerDigits + maxDecimalDigits;
-    var digits = value.replace(/\D/g, "");
-
-    if (digits === "") return "";
-    if (maxDigits > 0) digits = digits.slice(0, maxDigits);
-
-    // Máscara automática posicional sem separador digitado:
-    // mantém os dígitos inteiros livres até o limite da máscara e só então
-    // desloca os dígitos excedentes para as casas decimais.
-    // Ex.: #,##   -> 1; 12 -> 1,2; 123 -> 1,23.
-    // Ex.: ##,##  -> 1; 12 -> 12; 123 -> 12,3; 1234 -> 12,34.
-    // Ex.: ###,## -> 1; 12 -> 12; 123 -> 123; 1234 -> 123,4; 12345 -> 123,45.
-    var decimalPlaces = Math.min(maxDecimalDigits, Math.max(0, digits.length - maxIntegerDigits));
-    var integerLength = digits.length - decimalPlaces;
-    var integerPart = digits.slice(0, integerLength);
-    var decimalPart = digits.slice(integerLength);
-
-    return decimalPart ? integerPart + "," + decimalPart : integerPart;
+  function maskDecimalInputValue(rawValue, intDigits, decDigits, literal) {
+    return localNumberText(maskDecimalCanonical(rawValue, intDigits, decDigits, literal));
+  }
+  function maskDecimalCanonical(rawValue, intDigits, decDigits, literal) {
+    var value = String(rawValue == null ? "" : rawValue).replace(/\./g, ",");
+    if (!value || !/^\d*(?:,\d*)?$/.test(value)) return value;
+    if (value.charAt(0) === ",") return "0" + value;
+    if (literal || value.indexOf(",") >= 0 || decDigits === 0) return value;
+    if (value.length >= intDigits && value.length <= intDigits + decDigits)
+      return value.slice(0, intDigits) + "," + value.slice(intDigits);
+    return value;
   }
 
   function formatField(name, value, snapshot) {
@@ -1445,12 +1486,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var decimals = getFieldDecimals(name, snapshot);
     var formatted = round(value, decimals).toFixed(decimals);
 
-    // O campo de peso deve usar vírgula decimal no padrão neonatal brasileiro.
-    if (name === "peso" || name === "peso1") {
-      return formatted.replace(".", ",");
-    }
-
-    return formatted.replace(".", ",");
+    return localNumberText(formatted);
   }
 
   function deepClone(obj) {
@@ -1539,8 +1575,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (name === "peso" || name === "peso1") sanitized = Math.min(sanitized, MAX_WEIGHT_KG);
     if (name === "etapas" || name === "etapas2") sanitized = Math.min(Math.round(sanitized), 12);
     if (name === "volume" || name === "volume2") sanitized = Math.min(sanitized, 200);
-    if (name === "sodio" || name === "potassio") sanitized = Math.min(sanitized, 10);
-    if (name === "calcio") sanitized = Math.min(sanitized, 1000);
+    if (name === "sodio" || name === "potassio") sanitized = Math.min(sanitized, MAX_ELECTROLYTE_DOSE);
+    if (name === "calcio") sanitized = Math.min(Math.floor(sanitized), MAX_CALCIUM_DOSE);
     if (name === "volumetotal" || name === "volt" || name === "volume1" || name === "volume3") sanitized = Math.min(sanitized, 2000);
     if (name === "cd") sanitized = Math.min(sanitized, 50);
 
@@ -1630,22 +1666,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         return 200;
       case "sodio":
       case "potassio":
-        return 10;
+        return MAX_ELECTROLYTE_DOSE;
       case "calcio":
-        return 1000;
+        return MAX_CALCIUM_DOSE;
       case "volumetotal":
       case "volume3":
         return Math.min(2000, getBudgetRemainingForState(snapshot, "volumetotal"));
       case "sodiototal": {
-        var sodiumMax = (peso > 0 && etapas > 0 && concsodio > 0) ? (peso * 10) / (1.7 * etapas * concsodio) : 0;
+        var sodiumMax = (peso > 0 && etapas > 0 && concsodio > 0) ? (peso * MAX_ELECTROLYTE_DOSE) / (1.7 * etapas * concsodio) : 0;
         return Math.min(2000, sodiumMax, getElectrolyteCapacityForState(snapshot, "sodiototal"));
       }
       case "potassiototal": {
-        var potassiumMax = (peso > 0 && etapas > 0) ? (peso * 10) / (1.34 * etapas) : 0;
+        var potassiumMax = (peso > 0 && etapas > 0) ? (peso * MAX_ELECTROLYTE_DOSE) / (1.34 * etapas) : 0;
         return Math.min(2000, potassiumMax, getElectrolyteCapacityForState(snapshot, "potassiototal"));
       }
       case "calciototal": {
-        var calciumMax = (peso > 0 && etapas > 0) ? (10 * peso) / etapas : 0;
+        var calciumMax = (peso > 0 && etapas > 0) ? (MAX_CALCIUM_DOSE * peso) / (100 * etapas) : 0;
         return Math.min(2000, calciumMax, getElectrolyteCapacityForState(snapshot, "calciototal"));
       }
       case "volt":
@@ -1674,6 +1710,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (sanitized < 0) sanitized = 0;
     if (name === "etapas" || name === "etapas2") sanitized = Math.round(sanitized);
 
+    if (name === "calcio") sanitized = Math.floor(sanitized);
     var max = snapshot ? getFieldMax(name, snapshot) : Infinity;
     if (Number.isFinite(max)) sanitized = Math.min(sanitized, max);
 
@@ -1692,6 +1729,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       };
     }
 
+    if (name !== "peso" && name !== "peso1" && Number.isFinite(currentValue) && currentValue > sanitized + EPS) {
+      var adjustments = ensureMeta(snapshot).inputMaxAdjustments || (ensureMeta(snapshot).inputMaxAdjustments = []);
+      adjustments.push({name: name, from: currentValue, key: name === "calcio" && currentValue <= MAX_CALCIUM_DOSE ? "input_mask_adjusted" : "input_max_adjusted"});
+    }
     setByPath(snapshot, FIELD_META[name].path, sanitized);
 
     if (name === "volume3") {
@@ -1714,7 +1755,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
 
   function parseFieldValueForCalculation(name, rawValue, fallback) {
-    var text = String(rawValue == null ? "" : rawValue).trim();
+    var text = String(rawValue == null ? "" : rawValue).trim().replace(/^[-−](?=[0-9,.]|$)/, "");
     var parsed = parseDecimal(text);
 
     // Fora do clique em Calcular, campo vazio deve continuar vazio na tela.
@@ -1909,14 +1950,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   // Nenhuma função de cálculo deve consumir valores arredondados para exibição.
 
   // Volumes de montagem são a referência operacional, sem frações ocultas.
+  function roundElectrolyteWithinDoseMax(value, max, decimals) {
+    var rounded = round(value, decimals);
+    var factor = Math.pow(10, decimals);
+    return rounded > max + EPS ? Math.floor((max + EPS) * factor) / factor : rounded;
+  }
+
   function quantizeAssemblyVolumes(snapshot) {
     var precision = isPrecisionMode(snapshot) ? 2 : 1;
-    snapshot.prescricao.sodiototal = round(snapshot.prescricao.sodiototal, precision);
-    snapshot.prescricao.potassiototal = round(snapshot.prescricao.potassiototal, precision);
-    snapshot.prescricao.calciototal = round(snapshot.prescricao.calciototal, 1);
+    var peso = snapshot.clinical.peso, etapas = snapshot.clinical.etapas;
+    var sodiumMax = peso * MAX_ELECTROLYTE_DOSE / (1.7 * etapas * snapshot.prescricao.concsodio);
+    var potassiumMax = peso * MAX_ELECTROLYTE_DOSE / (1.34 * etapas);
+    var calciumMax = peso * MAX_CALCIUM_DOSE / (100 * etapas);
+    [["sodiototal", sodiumMax, precision], ["potassiototal", potassiumMax, precision], ["calciototal", calciumMax, 1]].forEach(function (item) {
+      var name = item[0], original = snapshot.prescricao[name], max = item[1];
+      var adjusted = roundElectrolyteWithinDoseMax(original, max, item[2]);
+      if (original > max + EPS) {
+        var adjustments = ensureMeta(snapshot).inputMaxAdjustments || (ensureMeta(snapshot).inputMaxAdjustments = []);
+        adjustments.push({name: name, from: original, key: "input_max_adjusted"});
+      }
+      snapshot.prescricao[name] = adjusted;
+    });
     var base = snapshot.prescricao.volumetotal;
     if (base > EPS && Math.round(base) === 0) {
-      throw new Error("Volume base glicosado inferior a 0,5 mL por etapa: a montagem em mL inteiros resultaria em 0 mL. Revise a composição ou o volume.");
+      throw window.HvNeoAndroidI18n.error("error_volume_base_menor_05ml");
     }
     snapshot.prescricao.volumetotal = round(base, 0);
   }
@@ -2039,7 +2096,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     var maxVolumeBase = getBudgetRemainingForState(snapshot, "volumetotal");
     if (Number.isFinite(maxVolumeBase) && adjustedVolume > maxVolumeBase + EPS) {
-      throw window.HvNeoAndroidI18n.errorWithOriginal("error_mix_operational_minimum_exceeds_volume", [formatAlertNumber(adjustedVolume, 1)],
+      throw window.HvNeoAndroidI18n.errorWithOriginal("error_mix_operational_minimum_exceeds_volume", [function(){ return formatAlertNumber(adjustedVolume, 1); }],
         "O volume mínimo para tornar a mistura glicosada operacional com 1 casa decimal seria " +
         formatAlertNumber(adjustedVolume, 1) +
         " mL por etapa, mas isso ultrapassa o limite máximo permitido para o volume hídrico total. Revisar concentração desejada, soros selecionados, número de etapas e prescrição."
@@ -2173,6 +2230,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var peso = snapshot.clinical.peso;
     var etapas = snapshot.clinical.etapas;
     var volume = snapshot.clinical.volume;
+    ["sodio", "potassio", "calcio"].forEach(function (name) {
+      var value = snapshot.clinical[name];
+      if (value > getFieldMax(name, snapshot) + EPS) sanitizeFieldInState(name, snapshot);
+    });
     var sodio = snapshot.clinical.sodio;
     var potassio = snapshot.clinical.potassio;
     var calcio = snapshot.clinical.calcio;
@@ -2210,7 +2271,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (electrolytesAssembled > volumeEtapaDesejado + EPS) {
       var newRate = snapshot.derivados.volume2;
       if (newRate > 200 + EPS) {
-        throw new Error("Volume dos eletrólitos excede o limite hídrico de 200 mL/kg/dia.");
+        throw window.HvNeoAndroidI18n.error("error_eletrolitos_excedem_limite_hidrico");
       }
       snapshot.clinical.volume = newRate;
       recordElectrolyteVolumeAdjustment(snapshot, volume, newRate, electrolytesAssembled);
@@ -2245,7 +2306,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (additives > targetStageVolume + EPS) {
       var adjustedRate = snapshot.derivados.volume2;
       if (adjustedRate > 200 + EPS) {
-        throw new Error("Volume dos eletrólitos excede o limite hídrico de 200 mL/kg/dia.");
+        throw window.HvNeoAndroidI18n.error("error_eletrolitos_excedem_limite_hidrico");
       }
       snapshot.clinical.volume = adjustedRate;
       recordElectrolyteVolumeAdjustment(snapshot, previousRate, adjustedRate, additives);
@@ -2257,14 +2318,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function changeSodiumPresentation(snapshot, previousConcentration, targetTig) {
     var newConcentration = Number(snapshot.prescricao.concsodio);
     if (![1, 2].includes(newConcentration) || ![1, 2].includes(Number(previousConcentration))) {
-      throw new Error("Concentração de NaCl inválida.");
+      throw window.HvNeoAndroidI18n.error("error_concentracao_nacl_invalida");
     }
     if (newConcentration === Number(previousConcentration)) return;
     var sodiumDose = snapshot.clinical.sodio;
     var newVolume = snapshot.clinical.peso * sodiumDose /
       (1.7 * snapshot.clinical.etapas * newConcentration);
     var decimals = isPrecisionMode(snapshot) ? 2 : 1;
-    snapshot.prescricao.sodiototal = round(newVolume, decimals);
+    snapshot.prescricao.sodiototal = roundElectrolyteWithinDoseMax(newVolume, snapshot.clinical.peso * MAX_ELECTROLYTE_DOSE / (1.7 * snapshot.clinical.etapas * newConcentration), decimals);
     // O sódio prescrito é a referência; não inferir uma nova dose a partir
     // do volume arredondado ao trocar a apresentação.
     snapshot.clinical.concso = newConcentration;
@@ -2420,7 +2481,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function formatAlertNumber(value, decimals) {
     if (!Number.isFinite(value)) return "";
-    return round(value, 1).toFixed(1).replace(".", ",");
+    return localNumberText(round(value, 1).toFixed(1));
   }
   function formatOsmolarityMinimumVolumeText(snapshot, targetOsmolarity, peso, etapas) {
     var targetPerMl = safeNonNegative(targetOsmolarity) / 1000;
@@ -2480,11 +2541,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var messages = [];
     var fluidAdjustment = snapshot._meta && snapshot._meta.electrolyteVolumeAdjustment;
     if (fluidAdjustment) {
-      function rateText(n) { return round(n, 2).toFixed(2).replace(".", ","); }
-      messages.push("Volume insuficiente para os eletrólitos. A Taxa hídrica total foi alterada de " +
-        rateText(fluidAdjustment.from) + " para " + rateText(fluidAdjustment.to) +
-        " mL/kg/dia para comportar " + formatAlertNumber(fluidAdjustment.electrolyteMl, 1) +
-        " mL de eletrólitos por etapa.");
+      function rateText(n) { return localNumberText(round(n, 2).toFixed(2)); }
+      messages.push(window.HvNeoAndroidI18n.f("electrolyte_volume_adjustment", [rateText(fluidAdjustment.from), rateText(fluidAdjustment.to), formatAlertNumber(fluidAdjustment.electrolyteMl, 1)]));
     }
     var volumeFinalMl = safeNonNegative(snapshot.derivados.volt);
 
@@ -2635,17 +2693,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
 
     alertElement.classList.remove("is-hidden");
-    alertElement.innerHTML =
-      "<strong>" + escapeHtml(title) + "</strong>" +
-      "<ul><li>" +
-      messages.map(escapeHtml).join("</li><li>") +
-      "</li></ul>";
+    var heading = document.createElement("strong");
+    heading.textContent = title;
+    var list = document.createElement("ul");
+    messages.forEach(function (message) {
+      var item = document.createElement("li");
+      item.textContent = message;
+      list.appendChild(item);
+    });
+    alertElement.replaceChildren(heading, list);
   }
 
   function prescriptionTextNumber(value, decimals) {
     if (!Number.isFinite(Number(value))) return "0";
     var numeric = Number(value);
-    return round(numeric, decimals).toFixed(decimals).replace(".", ",");
+    return localNumberText(round(numeric, decimals).toFixed(decimals));
   }
 
   function prescriptionFieldText(name, value, snapshot) {
@@ -2691,7 +2753,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     lines.push(window.HvNeoAndroidI18n.f("buildprescriptionstagetext_tig_x_mg_kg_minuto", [prescriptionFieldText("tig", snapshot.mistura.tig, snapshot)]));
 
     var prescriptionSource = lines.join("\n");
-    return window.HvNeoLanguage ? window.HvNeoLanguage.presentPrescription(prescriptionSource) : prescriptionSource;
+    return window.HvNeoAndroidI18n.presentPrescription(prescriptionSource);
   }
 
   var lastGeneratedPrescriptionText = null;
@@ -2870,6 +2932,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     markResultsCurrent(renderOptions && renderOptions.confirmedNames);
     showWeightAutoAdjustmentToast(weightAutoAdjustment);
     showStageAutoAdjustmentToast(stageAutoAdjustment);
+    var adjustments = (renderOptions && renderOptions.inputDraftAdjustments || []).slice();
+    if (candidate._meta && candidate._meta.inputMaxAdjustments && candidate._meta.inputMaxAdjustments.length) {
+      adjustments = adjustments.concat(candidate._meta.inputMaxAdjustments.map(function (item) {
+        return inputAdjustmentText(item.name, item.from, form[item.name].value, item.key);
+      }));
+      candidate._meta.inputMaxAdjustments = [];
+    }
+    if (adjustments.length) {
+      var previous = errorToast.classList.contains("show") && (weightAutoAdjustment || stageAutoAdjustment) ? activeToastParts : [];
+      showErrorToast(previous.concat(adjustments));
+    }
     if (state && state._meta) {
       state._meta.weightAutoAdjustment = null;
       state._meta.stageAutoAdjustment = null;
@@ -2884,10 +2957,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   function hideErrorToast() {
     errorToast.classList.remove("show");
+    activeToastParts = [];
   }
 
+  function refreshActiveToast() {
+    if (!errorToast.classList.contains("show")) return;
+    errorToastMessage.textContent = activeToastParts.map(window.HvNeoAndroidI18n.errorText).join(" \n");
+  }
   function showErrorToast(message) {
-    errorToastMessage.textContent = message ? window.HvNeoAndroidI18n.errorText(message) : window.HvNeoAndroidI18n.t("dynamic_unexpected_error");
+    activeToastParts = Array.isArray(message) ? message.slice() : [message || window.HvNeoAndroidI18n.error("dynamic_unexpected_error")];
+    errorToastMessage.textContent = activeToastParts.map(window.HvNeoAndroidI18n.errorText).join(" \n");
     errorToast.classList.remove("show");
     void errorToast.offsetWidth;
     errorToast.classList.add("show");
@@ -2898,14 +2977,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function showWeightAutoAdjustmentToast(adjustment) {
     if (!adjustment) return;
     showErrorToast(
-      window.HvNeoAndroidI18n.f("showweightautoadjustmenttoast_peso_ajustado_automaticamente_de_x_kg_p", [formatField("peso", adjustment.from, { clinical: { peso: adjustment.from } }), formatField("peso", adjustment.to, { clinical: { peso: adjustment.to } })])
+      function () { return window.HvNeoAndroidI18n.f("showweightautoadjustmenttoast_peso_ajustado_automaticamente_de_x_kg_p", [formatField("peso", adjustment.from, { clinical: { peso: adjustment.from } }), formatField("peso", adjustment.to, { clinical: { peso: adjustment.to } })]); }
     );
   }
 
   function showStageAutoAdjustmentToast(adjustment) {
     if (!adjustment) return;
     showErrorToast(
-      window.HvNeoAndroidI18n.f("showstageautoadjustmenttoast_numero_de_etapas_ajustado_automaticamen", [adjustment.from, adjustment.to, formatAlertNumber(MAX_GLYCOSATED_BASE_VOLUME_PER_STAGE_ML, 0), formatAlertNumber(adjustment.newBaseVolume, 1)])
+      function () { return window.HvNeoAndroidI18n.f("showstageautoadjustmenttoast_numero_de_etapas_ajustado_automaticamen", [adjustment.from, adjustment.to, formatAlertNumber(MAX_GLYCOSATED_BASE_VOLUME_PER_STAGE_ML, 0), formatAlertNumber(adjustment.newBaseVolume, 1)]); }
     );
   }
 
@@ -3062,12 +3141,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     refreshResultStatus();
   }
 
+  var fieldScrollFrame = null;
   function cancelFieldNavigation() {
+    if (fieldScrollFrame !== null) {
+      window.cancelAnimationFrame(fieldScrollFrame);
+      fieldScrollFrame = null;
+    }
     if (UI_STATE.navigationTimer !== null) {
       window.clearTimeout(UI_STATE.navigationTimer);
       UI_STATE.navigationTimer = null;
     }
   }
+
+  function scrollFieldToUsefulCenter(element) {
+    var initial = window.scrollY;
+    var started = null;
+    var duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 950;
+    function target() {
+      var viewport = window.visualViewport;
+      var top = viewport ? viewport.offsetTop : 0;
+      var height = viewport ? viewport.height : window.innerHeight;
+      var rect = element.getBoundingClientRect();
+      var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.max(0, Math.min(max, window.scrollY + rect.top + rect.height / 2 - top - height * 0.65));
+    }
+    function frame(now) {
+      if (started === null) started = now;
+      if (document.activeElement !== element || !element.getClientRects().length) { fieldScrollFrame = null; return; }
+      var progress = duration ? Math.min(1, (now - started) / duration) : 1;
+      var easing = 1 - Math.pow(1 - progress, 3);
+      window.scrollTo({ top: initial + (target() - initial) * easing, behavior: "instant" });
+      fieldScrollFrame = progress < 1 ? window.requestAnimationFrame(frame) : null;
+    }
+    fieldScrollFrame = window.requestAnimationFrame(frame);
+  }
+  window.addEventListener("wheel", cancelFieldNavigation, { passive: true });
+  window.addEventListener("touchstart", cancelFieldNavigation, { passive: true });
+  window.addEventListener("keydown", function (event) {
+    if (["PageUp", "PageDown", "Home", "End"].indexOf(event.key) >= 0) cancelFieldNavigation();
+  });
 
   function focusControl(element) {
     if (!element) return;
@@ -3079,7 +3191,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var section = element.closest(".secao-js-collapsible");
       if (section) setSectionOpen(section.id, true);
       element.focus({ preventScroll: true });
-      element.scrollIntoView({ behavior: "smooth", block: "center" });
+      scrollFieldToUsefulCenter(element);
     }, 0);
   }
 
@@ -3093,12 +3205,57 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     refreshResultStatus();
   }
 
-  function rawFieldError(name) {
-    var text = String(form[name].value || "").trim();
-    if (text === "") return (name === "peso" || name === "peso1" ? window.HvNeoAndroidI18n.t("rawfielderror_yes_informe_o_peso_de_calculo_antes_de_calc") : "");
-    if (/[,.]$/.test(text)) return window.HvNeoAndroidI18n.t("rawfielderror_complete_o_numero_apos_o_separador_deci");
-    return (Number.isFinite(parseDecimal(text)) ? "" : window.HvNeoAndroidI18n.t("rawfielderror_no_informe_um_numero_valido_neste_campo"));
+  function inputAdjustmentText(name, from, displayed, key) {
+    var label = form[name].closest(".campo").querySelector("label");
+    return function () { return window.HvNeoAndroidI18n.f(key, [label ? label.textContent.trim() : name, localNumberText(from), localNumberText(displayed)]); };
   }
+
+  // A confirmação de doses fixas não depende do peso nem gera prescrição.
+  function normalizeFixedDoseDraft(name) {
+    if (["sodio", "potassio", "calcio"].indexOf(name) < 0) return "";
+    var el = form[name], text = el.value.trim();
+    if (!/^\d+(?:[,.]\d+)?$/.test(text)) return "";
+    var original = parseDecimal(text);
+    if (!Number.isFinite(original)) return "";
+    var maximum = name === "calcio" ? MAX_CALCIUM_DOSE : MAX_ELECTROLYTE_DOSE;
+    var adjusted = sanitizeInputValue(name, original);
+    if (original <= adjusted + EPS) {
+      if (name === "calcio" && /[,.]/.test(text)) el.value = formatField(name, adjusted, state);
+      return "";
+    }
+    el.value = formatField(name, adjusted, state);
+    if (UI_STATE.editSessions[name]) UI_STATE.editSessions[name].autoDecimal = false;
+    return inputAdjustmentText(name, original, el.value, original > maximum ? "input_max_adjusted" : "input_mask_adjusted");
+  }
+
+  function normalizeImplicitSeparator(name) {
+    var session = UI_STATE.editSessions[name];
+    var spec = DECIMAL_MASK_FIELDS[name];
+    var text = form[name].value;
+    if (spec && spec.decDigits > 0 && /^\d+[,.]$/.test(text)) {
+      form[name].value = text.slice(0, -1);
+      if (session) session.autoDecimal = false;
+    }
+  }
+
+  function rawFieldErrorKey(name) {
+    var text = String(form[name].value || "").trim();
+    if (text === "") return (name === "peso" || name === "peso1" ? "rawfielderror_yes_informe_o_peso_de_calculo_antes_de_calc" : "");
+    if (/[-−]/.test(text)) return "input_negative_invalid";
+    var spec = DECIMAL_MASK_FIELDS[name];
+    if (spec) {
+      if (spec.decDigits === 0 && /[,.]/.test(text)) return "input_integer_required";
+      if (!/^\d+(?:[,.]\d*)?$/.test(text)) return "input_mask_invalid";
+      var parts = text.split(/[,.]/);
+      if (parts.length > 1 && parts[1].length > spec.decDigits) return "input_mask_invalid";
+      if (parts[0].length > spec.intDigits && !(state && parseDecimal(text) > getFieldMax(name, state) + EPS))
+        return "input_mask_invalid";
+    }
+    if (/[,.]$/.test(text)) return "rawfielderror_complete_o_numero_apos_o_separador_deci";
+    return (Number.isFinite(parseDecimal(text)) ? "" : "rawfielderror_no_informe_um_numero_valido_neste_campo");
+  }
+
+  function rawFieldError(name) { var key=rawFieldErrorKey(name); return key ? window.HvNeoAndroidI18n.t(key) : ""; }
 
   function failFieldUpdate(error, preferredName, moveFocus) {
     var message = error && error.message ? error.message : String(error);
@@ -3110,7 +3267,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     UI_STATE.fieldErrors[name] = message;
     form[name].setAttribute("aria-invalid", "true");
     var display = document.getElementById("fieldError-" + name);
-    if (display) { display.textContent = window.HvNeoAndroidI18n.errorText(error || message); display.hidden = false; }
+    if (display) { display.textContent = ""; display.hidden = true; }
     refreshResultStatus();
     fail(error, true);
     if (moveFocus) focusControl(form[name]);
@@ -3122,6 +3279,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (names.length === 0 && UI_STATE.hasValidResult && refreshResultStatus()) return true;
     var sourceName = preferredName && UI_STATE.pendingFields[preferredName]
       ? preferredName : names[names.length - 1] || preferredName || "calcio";
+    var directAdjustments = [];
+    names.forEach(function (name) {
+      normalizeImplicitSeparator(name);
+      var adjustment = normalizeFixedDoseDraft(name);
+      if (adjustment) directAdjustments.push(adjustment);
+    });
+    if (!force && isWeightRequiredFieldEmpty() && ["sodio", "potassio", "calcio"].indexOf(sourceName) >= 0 && !rawFieldError(sourceName)) {
+      if (UI_STATE.editSessions[sourceName]) UI_STATE.editSessions[sourceName].dirty = false;
+      refreshResultStatus();
+      if (directAdjustments.length) showErrorToast(directAdjustments);
+      return true;
+    }
     try {
       var intent = getIntentForField(sourceName);
       var directPendingPaths = names.filter(function (name) {
@@ -3136,9 +3305,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         ? confirmedNames.filter(function (name) { return FIELD_META[name].role === "input-direto"; })
         : [sourceName];
       inputNames.forEach(function (name) {
-        var message = rawFieldError(name);
+        var message = rawFieldErrorKey(name);
         if (message) {
-          var inputError = new Error(message);
+          var inputError = window.HvNeoAndroidI18n.error(message);
           inputError.fieldName = name;
           throw inputError;
         }
@@ -3194,7 +3363,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       commit(candidate, {
         preserveEmptyInputFields: preserveEmptyInputFields,
         confirmedNames: confirmedNames,
-        highlightSource: sourceName
+        highlightSource: sourceName,
+        inputDraftAdjustments: directAdjustments
       });
       var usable = refreshResultStatus();
       if (!usable && options && options.moveFocus) {
@@ -3204,6 +3374,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return usable;
     } catch (error) {
       failFieldUpdate(error, sourceName, options && options.moveFocus);
+      if (directAdjustments.length) showErrorToast(directAdjustments.concat(activeToastParts));
       return false;
     }
   }
@@ -3274,10 +3445,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     initialRawState = createStateFromForm();
     var candidate = deepClone(initialRawState);
+    ["sodio", "potassio", "calcio"].forEach(function (name) {
+      var raw = parseDecimal(form[name].value);
+      if (Number.isFinite(raw) && raw > getFieldMax(name, candidate) + EPS) {
+        setByPath(candidate, FIELD_META[name].path, raw);
+        sanitizeFieldInState(name, candidate);
+      }
+    });
     computeDirect(candidate);
-    state = candidate;
-    render(state);
-    markResultsCurrent();
+    commit(candidate);
   }
 
   function createZeroState() {
@@ -3626,6 +3802,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         el.addEventListener("focus", function () {
           cancelFieldNavigation();
           session.initialDisplayed = el.value;
+          session.initialInvalid = !!rawFieldError(name);
+          session.autoDecimal = false;
           session.replaceOnFirstEdit = el.value !== "";
           // Não selecionar automaticamente o texto: evita o menu nativo
           // Cortar/Copiar/Perguntar à IA ao avançar entre campos no Android.
@@ -3659,18 +3837,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             if (/[,.]/.test(pasted)) session.weightExplicitSeparator = true;
           });
         }
+        el.addEventListener("beforeinput", function (event) {
+          session.beforeValue = el.value;
+          session.beforeStart = el.selectionStart;
+          session.beforeEnd = el.selectionEnd;
+          session.beforeDirection = el.selectionDirection;
+          if (!updating && sequentialDigitEvent(event) && session.beforeStart != null && session.beforeEnd != null) {
+            var candidate = el.value.slice(0, session.beforeStart) + event.data + el.value.slice(session.beforeEnd);
+            if (exceedsSequentialFraction(name, candidate, session) && event.cancelable) event.preventDefault();
+          }
+        });
         el.addEventListener("input", function (event) {
           if (updating) return;
+          // Non-cancelable beforeinput (including virtual keyboard/IME): restore
+          // the exact pre-event value and selection before marking results pending.
+          if (sequentialDigitEvent(event) &&
+              typeof session.beforeValue === "string" && session.beforeStart != null && session.beforeEnd != null &&
+              exceedsSequentialFraction(name, el.value, session) &&
+              el.value === session.beforeValue.slice(0, session.beforeStart) + event.data + session.beforeValue.slice(session.beforeEnd)) {
+            el.value = session.beforeValue;
+            try { el.setSelectionRange(session.beforeStart, session.beforeEnd, session.beforeDirection || "none"); } catch (ignore) {}
+            return;
+          }
           session.replaceOnFirstEdit = false;
           if (name === "peso" || name === "peso1") session.selectOnFirstPointerRelease = false;
           session.dirty = true;
           markFieldPending(name);
-          var raw = el.value;
+          var raw = el.value.replace(/^[-−](?=[0-9,.]|$)/, "");
+          if (raw !== el.value) setMaskedValuePreservingCaret(el, raw);
           var masked;
           if (name === "peso" || name === "peso1") {
             if (typeof event.data === "string" && /[,.]/.test(event.data)) session.weightExplicitSeparator = true;
             var deleting = /^delete/.test(event.inputType || "");
             if (deleting && !/[,.]/.test(raw)) session.weightExplicitSeparator = false;
+            if (/[-−]/.test(raw)) { failFieldUpdate(window.HvNeoAndroidI18n.error("input_negative_invalid"), name, false); return; }
             masked = deleting ? raw.replace(/[^0-9,.]/g, "") : maskWeightInputValue(raw, session.weightExplicitSeparator);
             if (!deleting && isWeightInputAboveMax(raw, session.weightExplicitSeparator)) {
               setMaskedValuePreservingCaret(el, el.dataset.weightLastValid || "");
@@ -3680,7 +3880,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             el.dataset.weightLastValid = masked;
           } else if (DECIMAL_MASK_FIELDS[name]) {
             var spec = DECIMAL_MASK_FIELDS[name];
-            masked = maskDecimalInputValue(raw, spec.intDigits, spec.decDigits);
+            var deletingDecimal = /^delete/.test(event.inputType || "");
+            var literal = deletingDecimal || event.inputType === "insertFromPaste" || event.inputType === "insertReplacementText" || (typeof event.data === "string" && event.data.length > 1);
+            var wasAuto = session.autoDecimal;
+            if (wasAuto && /^[,.]$/.test(event.data || "") && /[,.].*[,.]/.test(raw)) {
+              var before = session.beforeValue || "";
+              var start = session.beforeStart == null ? before.length : session.beforeStart;
+              var end = session.beforeEnd == null ? start : session.beforeEnd;
+              raw = before.slice(0, start).replace(/[,.]/g, "") + "," + before.slice(end).replace(/[,.]/g, "");
+              literal = true;
+              wasAuto = false;
+            }
+            if (deletingDecimal && wasAuto && /[,.]$/.test(raw)) raw = raw.slice(0, -1);
+            masked = maskDecimalInputValue(raw, spec.intDigits, spec.decDigits, literal);
+            if (/^[,.]$/.test(event.data || "") || (!deletingDecimal && literal)) session.autoDecimal = false;
+            else session.autoDecimal = /[,.]/.test(masked) && (wasAuto || !/[,.]/.test(raw));
           } else {
             masked = raw;
           }
@@ -3689,13 +3903,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         el.addEventListener("blur", function () {
           session.replaceOnFirstEdit = false;
           if (name === "peso" || name === "peso1") session.selectOnFirstPointerRelease = false;
-          if ((name === "peso" || name === "peso1") && session.dirty)
+          if ((name === "peso" || name === "peso1") && session.dirty && !/[-−]/.test(el.value))
             el.value = maskWeightInputValue(el.value, session.weightExplicitSeparator);
           if (session.dirty && UI_STATE.pendingFields[name]) {
+            normalizeImplicitSeparator(name);
             var before = parseDecimal(session.initialDisplayed);
             var after = parseDecimal(el.value);
-            if ((Number.isNaN(before) && Number.isNaN(after)) ||
-                (Number.isFinite(before) && Number.isFinite(after) && Math.abs(before - after) < 1e-10)) {
+            if (!session.initialInvalid && !rawFieldError(name) && ((Number.isNaN(before) && Number.isNaN(after)) ||
+                (Number.isFinite(before) && Number.isFinite(after) && Math.abs(before - after) < 1e-10))) {
               delete UI_STATE.pendingFields[name];
               session.dirty = false;
               el.value = session.initialDisplayed;
@@ -3950,24 +4165,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     });
 
     tests.push(function testAutomaticDecimalMasks() {
-      if (maskDecimalInputValue("1", 1, 2) !== "1") throw new Error("Máscara #,##: 1 deve permanecer 1.");
+      if (maskDecimalInputValue("1", 1, 2) !== "1,") throw new Error("Máscara #,##: 1 deve virar 1,.");
       if (maskDecimalInputValue("12", 1, 2) !== "1,2") throw new Error("Máscara #,##: 12 deve virar 1,2.");
       if (maskDecimalInputValue("123", 1, 2) !== "1,23") throw new Error("Máscara #,##: 123 deve virar 1,23.");
 
       if (maskDecimalInputValue("1", 2, 2) !== "1") throw new Error("Máscara ##,##: 1 deve permanecer 1.");
-      if (maskDecimalInputValue("12", 2, 2) !== "12") throw new Error("Máscara ##,##: 12 deve permanecer 12.");
+      if (maskDecimalInputValue("12", 2, 2) !== "12,") throw new Error("Máscara ##,##: 12 deve virar 12,.");
       if (maskDecimalInputValue("123", 2, 2) !== "12,3") throw new Error("Máscara ##,##: 123 deve virar 12,3.");
       if (maskDecimalInputValue("1234", 2, 2) !== "12,34") throw new Error("Máscara ##,##: 1234 deve virar 12,34.");
-      if (maskDecimalInputValue("12345", 2, 2) !== "12,34") throw new Error("Máscara ##,## deve limitar a 4 dígitos totais.");
+      if (maskDecimalInputValue("12345", 2, 2) !== "12345") throw new Error("Máscara deve preservar rascunho incompatível para validação.");
 
       if (maskDecimalInputValue("1", 3, 2) !== "1") throw new Error("Máscara ###,##: 1 deve permanecer 1.");
       if (maskDecimalInputValue("12", 3, 2) !== "12") throw new Error("Máscara ###,##: 12 deve permanecer 12.");
-      if (maskDecimalInputValue("123", 3, 2) !== "123") throw new Error("Máscara ###,##: 123 deve permanecer 123.");
+      if (maskDecimalInputValue("123", 3, 2) !== "123,") throw new Error("Máscara ###,##: 123 deve virar 123,.");
       if (maskDecimalInputValue("1234", 3, 2) !== "123,4") throw new Error("Máscara ###,##: 1234 deve virar 123,4.");
       if (maskDecimalInputValue("12345", 3, 2) !== "123,45") throw new Error("Máscara ###,##: 12345 deve virar 123,45.");
-      if (maskDecimalInputValue("12a3b45", 3, 2) !== "123,45") throw new Error("Máscara deve aceitar apenas números e remover letras.");
+      if (maskDecimalInputValue("12a3b45", 3, 2) !== "12a3b45") throw new Error("Máscara não deve reinterpretar entrada com letras.");
 
-      if (maskDecimalInputValue("12345", 4, 0) !== "1234") throw new Error("Máscara inteira deve manter apenas dígitos inteiros permitidos.");
+      if (maskDecimalInputValue("12345", 4, 0) !== "12345") throw new Error("Máscara inteira não deve truncar dígitos.");
     });
 
     tests.push(function testReverseModes() {
@@ -4070,7 +4285,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     tests.push(function testAlertaSodioTextoVolumeTotal() {
       var snapshot = createKnownGoodState();
       snapshot.clinical.volume = 20;
-      snapshot.clinical.sodio = 10;
+      snapshot.clinical.sodio = MAX_ELECTROLYTE_DOSE;
       computeDirect(snapshot);
       var messages = getElectrolyteOsmolarityAlertMessages(snapshot).join(" | ");
       if (messages.indexOf("Sódio elevado") === -1 || messages.indexOf("não corresponde ao volume de NaCl") === -1) {
@@ -4099,7 +4314,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       snapshot.clinical.volume = 1;
       snapshot.clinical.sodio = 0;
       snapshot.clinical.potassio = 0;
-      snapshot.clinical.calcio = 1000;
+      snapshot.clinical.calcio = MAX_CALCIUM_DOSE;
       computeDirect(snapshot);
       var messages = getElectrolyteOsmolarityAlertMessages(snapshot).join(" | ");
       if (messages.indexOf("Gluconato de cálcio muito concentrado") === -1) {
@@ -4203,6 +4418,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       }
     });
 
+    tests.push(function testNewDoseMasksAndCaps() {
+      if (maskDecimalInputValue("99", 1, 1) !== "9,9" || maskDecimalInputValue("120,5", 3, 2) !== "120,5" || maskDecimalInputValue("100,5", 3, 0) !== "100,5" || maskDecimalInputValue("-2,5", 1, 1) !== "-2,5") throw new Error("Entrada numérica reinterpretada.");
+      assertAlmostEqual(sanitizeInputValue("sodio", 10), 9.0, "Teto Na");
+      assertAlmostEqual(sanitizeInputValue("potassio", 10), 9.0, "Teto K");
+      assertAlmostEqual(sanitizeInputValue("calcio", 1000), 900, "Teto Ca");
+      var snapshot = createKnownGoodState();
+      assertAlmostEqual(getFieldMax("sodiototal", snapshot), 3 * 9.0 / 3.4, "Teto inverso Na");
+      assertAlmostEqual(getFieldMax("potassiototal", snapshot), 3 * 9.0 / 1.34, "Teto inverso K");
+      assertAlmostEqual(getFieldMax("calciototal", snapshot), 27, "Teto inverso Ca");
+      snapshot.clinical.sodio = 9.0; snapshot.clinical.potassio = 9.0; snapshot.clinical.calcio = 900;
+      computeDirect(snapshot);
+      if (snapshot.prescricao.sodiototal * 3.4 / 3 > 9.0 + EPS || snapshot.prescricao.potassiototal * 1.34 / 3 > 9.0 + EPS || snapshot.prescricao.calciototal * 100 / 3 > 900 + EPS) throw new Error("Arredondamento ultrapassou teto de dose.");
+    });
+    tests.push(function testUnsignedInputBoundaryAndWeight() {
+      assertAlmostEqual(parseFieldValueForCalculation("sodio", "-3,5", 0), 3.5, "Na unsigned");
+      assertAlmostEqual(parseFieldValueForCalculation("peso", "−0,300", 0), 0.300, "Weight unsigned");
+      var snapshot = createKnownGoodState();
+      snapshot.clinical.peso = 0.299;
+      var rejected = false;
+      try { validateCommon(snapshot); } catch (_) { rejected = true; }
+      if (!rejected) throw new Error("Peso inferior a 0,300 kg aceito.");
+      snapshot.clinical.peso = 0.300;
+      validateCommon(snapshot);
+      assertAlmostEqual(getFieldMax("cd", snapshot), 50, "Glucose ceiling");
+    });
     var passed = 0;
     tests.forEach(function (testFn) {
       testFn();
@@ -4267,6 +4507,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   // Presentation only: refresh dynamic text when locale resources arrive; no clinical recomputation.
   window.addEventListener("hvneo-native-resources-updated", function () {
+    Object.keys(FIELD_META).forEach(function(name){
+      var el=form[name]; if(!el||el.tagName!=="INPUT")return;
+      if (/^\d+[,.]\d*$/.test(el.value)) {
+        var start=el.selectionStart,end=el.selectionEnd,direction=el.selectionDirection;
+        el.value=localNumberText(el.value);
+        if(start!==null)try{el.setSelectionRange(start,end,direction||"none");}catch(ignore){}
+      }
+      var session=UI_STATE.editSessions[name];
+      if(session&&typeof session.initialDisplayed==="string"&&/^\d+[,.]\d*$/.test(session.initialDisplayed))session.initialDisplayed=localNumberText(session.initialDisplayed);
+      if(el.dataset.weightLastValid)el.dataset.weightLastValid=localNumberText(el.dataset.weightLastValid);
+    });
+    refreshActiveToast();
     Object.keys(FIELD_META).forEach(function (name) {
       if (form[name]) form[name].title = getFieldRoleTitle(FIELD_META[name].role);
     });
@@ -4283,83 +4535,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   });
 
   document.addEventListener("DOMContentLoaded", bootstrap);
-})();
-</script>
-<script id="hvneo-bilingual-layer">
-(function(){
-  'use strict';
-  const PAIRS = [["Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.", "This software and all information it contains are provided exclusively for educational purposes and as a medical reference aid. THIS SYSTEM DOES NOT REPLACE INDIVIDUAL CLINICAL JUDGMENT, MEDICAL HISTORY TAKING, OR PHYSICAL EXAMINATION. Information presented here must not be used in isolation for patient diagnosis, management, or treatment. Responsibility for clinical decisions, prescriptions, or interventions rests entirely with the appropriately qualified treating healthcare professional. The developers do not guarantee the absolute accuracy of all information and disclaim liability for direct, indirect, financial, or non-financial harm arising from inappropriate use, misinterpretation, or exclusive reliance on this system. Patients and nonprofessionals using this software should always seek guidance from a qualified physician before making healthcare decisions."], [" mOsm/L. Soluções muito hipotônicas podem promover entrada de água nas células, edema celular e hemólise, especialmente em infusão rápida, via periférica ou contato com sangue/hemoderivados. Revisar composição da solução, concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão e protocolo institucional antes de infundir.", " mOsm/L. Markedly hypotonic solutions may cause cellular water influx, swelling, and hemolysis, particularly with rapid infusion, peripheral access, or contact with blood products. Review solution composition, dextrose concentration, electrolytes, final volume, infusion rate, access route, and institutional protocol before infusing."], [" mg/mL de gluconato de cálcio na solução. Esse valor está acima de 50 mg/mL, concentração máxima descrita para bolus diluído, e é inadequado como referência para infusão contínua. Para ficar em até 50 mg/mL, o volume total da solução precisaria ser de pelo menos ", " mg/mL of calcium gluconate in solution. This exceeds 50 mg/mL, the maximum concentration described for a diluted bolus, and is unsuitable as a reference for continuous infusion. To remain at or below 50 mg/mL, total solution volume would need to be at least "], ["% exigem revisão da osmolaridade, glicemia, compatibilidade, velocidade de infusão e via de acesso; em geral, evitar acesso periférico de rotina e considerar acesso central ou umbilical com ponta central confirmada conforme protocolo institucional.", "% require review of osmolarity, glucose levels, compatibility, infusion rate, and vascular access; generally avoid routine peripheral access and consider central or umbilical access with confirmed central tip position per institutional protocol."], ["Modo precisão ativado para peso < 1,5 kg: os volumes de NaCl, KCl e gluconato de cálcio são exibidos com 2 casas decimais para reduzir erro proporcional por arredondamento. O volume base glicosado por etapa permanece com 1 casa decimal.", "Precision mode enabled for weight < 1.5 kg: NaCl, KCl, and calcium gluconate volumes are displayed with 2 decimal places to reduce proportional rounding error. The dextrose base volume per stage remains at 1 decimal place."], [" Esse valor não corresponde ao volume de gluconato de cálcio. Revisar dose, volume final, velocidade de infusão, cálcio sérico/ionizado, compatibilidades, risco de extravasamento, via de infusão e protocolo institucional.", " This value does not represent calcium gluconate volume. Review dose, final volume, infusion rate, serum/ionized calcium, compatibility, extravasation risk, access route, and institutional protocol."], [" mg/mL de gluconato de cálcio na solução. Para infusão contínua, referências de bula descrevem diluição usual até 10 mg/mL. Para ficar em até 10 mg/mL, o volume total da solução precisaria ser de pelo menos ", " mg/mL of calcium gluconate in solution. For continuous infusion, labeling describes usual dilution to 10 mg/mL. To remain at or below 10 mg/mL, total solution volume would need to be at least "], [" Esse valor não corresponde ao volume de NaCl. Revisar indicação, sódio sérico, volume final, número de etapas, osmolaridade final, velocidade de infusão, via de infusão e protocolo institucional.", " This value does not represent the volume of NaCl. Review indication, serum sodium, final volume, stage count, final osmolarity, infusion rate, access route, and institutional protocol."], [" Esse valor não corresponde ao volume de KCl. Revisar dose de K, volume final, número de etapas, velocidade de infusão, monitorização, via de infusão e protocolo institucional.", " This value does not represent the volume of KCl. Review potassium dose, final volume, stage count, infusion rate, monitoring, access route, and institutional protocol."], [" mL por etapa, mas isso ultrapassa o limite máximo permitido para o volume hídrico total. Revisar concentração desejada, soros selecionados, número de etapas e prescrição.", " mL per stage, but this exceeds the permitted total fluid volume. Review desired concentration, selected solutions, stage count, and prescription."], ["Volume base SG por etapa igual a zero. A etapa calculada ficou composta apenas por eletrólitos; revisar a adequação do volume final, osmolaridade e segurança da infusão.", "Dextrose base volume per stage is zero. The calculated stage contains only electrolytes; review the final volume, osmolarity, and infusion safety."], [" mg/kg/min. Revisar glicemia, idade gestacional, dia de vida, necessidade metabólica, concentração de glicose, volume, velocidade de infusão e protocolo institucional.", " mg/kg/min. Review glucose levels, gestational age, postnatal day, metabolic needs, dextrose concentration, volume, infusion rate, and institutional protocol."], [" Mantendo a mesma concentração de glicose desejada e as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos ", " Keeping the desired dextrose concentration and electrolyte loads unchanged, the estimated total solution volume would need to be at least "], [" mg/kg/min. Correlacionar com glicemia, prematuridade, dia de vida, necessidade metabólica, concentração de glicose, volume e segurança da infusão.", " mg/kg/min. Correlate with glucose levels, prematurity, postnatal day, metabolic needs, dextrose concentration, volume, and infusion safety."], [" mEq/L. Para diluir a carga de sódio prescrita até a referência isotônica de 154 mEq/L, o volume total da solução precisaria ser de pelo menos ", " mEq/L. To dilute the prescribed sodium load to the 154 mEq/L isotonic reference, total solution volume would need to be at least "], [" Revisar concentração de glicose, eletrólitos, volume final, velocidade de infusão, via de infusão, compatibilidades e protocolo institucional.", " Review dextrose concentration, electrolytes, final volume, infusion rate, access route, compatibility, and institutional protocol."], [" mL. Para manter a exibição com 1 casa decimal e tornar a mistura operacionalmente representável, o volume base foi aumentado de ", " mL. To preserve display with one decimal place and make the mixture operationally representable, base volume was increased from "], [" Mantendo a mesma concentração de glicose desejada, não há volume total finito capaz de reduzir a osmolaridade estimada até ", " Keeping the same desired dextrose concentration, no finite total volume can reduce the estimated osmolarity to "], [" mEq/L. Para diluir a dose de potássio prescrita até 40 mEq/L, o volume total da solução precisaria ser de pelo menos ", " mEq/L. To dilute the prescribed potassium dose to 40 mEq/L, the total solution volume would need to be at least "], ["%. Revisar osmolaridade final, sítio venoso, risco de flebite/extravasamento, glicemia e protocolo institucional.", "%. Review final osmolarity, venous site, phlebitis/extravasation risk, glucose levels, and institutional protocol."], ["Preparo por etapas de Hidratação Venosa Neonatal com mistura de soluções e cálculo da Taxa de Infusão de Glicose", "Stage-by-stage preparation of neonatal IV fluids, solution mixing, and glucose infusion rate calculation"], [" Mantendo as mesmas cargas de eletrólitos, o volume total estimado da solução precisaria ser de pelo menos ", " Keeping electrolyte loads unchanged, the estimated total solution volume would need to be at least "], [", para atingir essa referência. Esse valor é uma estimativa físico-química e não corresponde ao volume de ", ", to reach this reference. This is a physicochemical estimate and does not represent the volume of "], [" Não foi possível estimar com segurança o volume mínimo apenas a partir da osmolaridade calculada.", " The minimum volume could not be safely estimated based on calculated osmolarity alone."], ["O volume mínimo para tornar a mistura glicosada operacional com 1 casa decimal seria ", "The minimum volume required to make the dextrose mixture operational with one decimal place would be "], ["A prescrição da hidratação será montada automaticamente conforme os cálculos atuais.", "The fluid prescription will be assembled automatically based on current calculations."], [" mOsm/L; seria necessário reduzir a concentração de glicose e/ou a carga de solutos.", " mOsm/L; the dextrose concentration and/or solute load would need to be reduced."], ["Revise o campo indicado. A prescrição anterior não corresponde aos dados em edição.", "Review the indicated field. The previous prescription does not correspond to the data being edited."], ["Dados alterados. Confirme o campo ou use Calcular para atualizar os resultados.", "Data changed. Confirm the field or select Calculate to update the results."], ["Volume base glicosado aumentado automaticamente: a mistura calculada tinha", "Dextrose base volume automatically increased: the calculated mixture had"], ["Gluconato de cálcio muito concentrado: concentração final estimada de", "Highly concentrated calcium gluconate: estimated final concentration of"], ["A TIG calculada gerou concentração fora da faixa possível (0% a 50%).", "The calculated glucose infusion rate yielded an impossible concentration (0% to 50%)."], ["Osmolaridade reduzida / solução hipotônica: osmolaridade estimada de", "Low osmolarity / hypotonic solution: estimated osmolarity of"], ["Etapas devem ser uma das opções permitidas: 1, 2, 3, 4, 6, 8 ou 12.", "Stages must be one of the permitted options: 1, 2, 3, 4, 6, 8, or 12."], ["Concentração desejada deve estar entre os dois soros (inclusive).", "Desired concentration must lie between the two solutions (inclusive)."], ["Gluconato de cálcio concentrado: concentração final estimada de", "Concentrated calcium gluconate: estimated final concentration of"], [" mL por etapa. A taxa hídrica total e a TIG foram recalculadas.", " mL per stage. Total fluid rate and glucose infusion rate were recalculated."], ["Volume total da etapa menor que a soma bruta dos eletrólitos.", "Total stage volume is below the sum of undiluted electrolyte volumes."], ["Os soros glicosados permitidos são: 0%, 5%, 10%, 25% e 50%.", "Permitted dextrose solutions are: 0%, 5%, 10%, 25%, and 50%."], ["Osmolaridade limítrofe/elevada: osmolaridade estimada de", "Borderline/elevated osmolarity: estimated osmolarity of"], ["Concentração desejada fora do intervalo entre os soros.", "Desired concentration is outside the interval between solutions."], ["Os volumes dos soros não podem exceder o volume base.", "Solution volumes cannot exceed the base volume."], ["Campo editável para recálculo inverso da prescrição.", "Editable field for reverse prescription calculation."], ["Potássio elevado: concentração final estimada de", "Elevated potassium: estimated final concentration of"], ["Osmolaridade aumentada: osmolaridade estimada de", "Elevated osmolarity: estimated osmolarity of"], ["Peso < 0,3 kg não suportado por esta ferramenta.", "Weight < 0.3 kg is not supported by this tool."], ["Peso > 20 kg não suportado por esta ferramenta.", "Weight > 20 kg is not supported by this tool."], ["O 1º soro deve ter concentração menor que o 2º.", "The first solution must have a lower concentration than the second."], ["Glicose acima de 10%: concentração desejada de", "Dextrose above 10%: desired concentration of"], [" mOsm/L, abaixo da referência conservadora de ", " mOsm/L, below the conservative reference of "], ["Sódio elevado: concentração final estimada de", "Elevated sodium: estimated final concentration of"], ["Glicose concentrada: concentração desejada de", "Concentrated dextrose: desired concentration of"], [" mOsm/L, acima da referência conservadora de ", " mOsm/L, above the conservative reference of "], [" mEq/L, acima da referência conservadora de ", " mEq/L, above the conservative reference of "], ["Informe o Peso de Cálculo antes de calcular.", "Enter the calculation weight before calculating."], ["Complete o número após o separador decimal.", "Complete the number after the decimal separator."], [" mOsm/L, acima da referência de alerta de ", " mOsm/L, above the alert reference of "], ["Volumes dos soros não podem ser negativos.", "Solution volumes cannot be negative."], ["Aviso Legal e Isenção de Responsabilidade", "Legal Disclaimer and Limitation of Liability"], ["glicose, NaCl, KCl ou gluconato de cálcio", "dextrose, NaCl, KCl, or calcium gluconate"], [" mEq/L, acima da referência isotônica de ", " mEq/L, above the isotonic reference of "], ["Valores clínicos não podem ser negativos.", "Clinical values cannot be negative."], ["Selecione o texto e copie manualmente.", "Select the text and copy it manually."], ["A mistura resultou em volume negativo.", "The mixture produced a negative volume."], ["Informe um número válido neste campo.", "Enter a valid number in this field."], ["mg/kg/dia de gluconato de cálcio 10%", "mg/kg/day of calcium gluconate 10%"], ["Campo apenas de exibição automática.", "Automatic display-only field."], ["Número de Etapas", "Number of stages/interval in hours"], ["Campo editável com cálculo reverso.", "Editable field with reverse calculation."], ["Gluconato de cálcio 10% por etapa", "Calcium gluconate 10% per stage"], ["Campo editável de entrada direta.", "Editable direct-entry field."], ["mL/kg/dia de volume hídrico total", "mL/kg/day of total fluid volume"], ["Mistura de Soluções Glicosadas", "Dextrose Solution Mixing"], ["Cálcio (gluconato de cálcio 10%)", "Calcium (calcium gluconate 10%)"], ["NaCl, KCl ou gluconato de cálcio", "NaCl, KCl, or calcium gluconate"], ["Volumes não podem ser negativos.", "Volumes cannot be negative."], ["Volume base glicosado por etapa", "Dextrose base volume per stage"], ["Concentração do 1º soro (menor)", "Concentration of 1st solution (lower)"], ["Concentração do 2º soro (maior)", "Concentration of 2nd solution (higher)"], [" com volume positivo menor que ", " with a positive volume below "], ["Volume base da etapa inválido.", "Invalid stage base volume."], ["Cálculo de Hidratação Venosa", "Intravenous Fluid Calculation"], ["AJUSTE AUTOMÁTICO DA MISTURA", "AUTOMATIC MIXTURE ADJUSTMENT"], ["💧Hidratação Venosa Neonatal", "💧Neonatal Intravenous Fluid Therapy"], ["Ocorreu um erro inesperado.", "An unexpected error occurred."], ["Aguardando cálculo válido.", "Waiting for valid calculation."], ["Calculado automaticamente.", "Calculated automatically."], ["Horas por etapa inválidas.", "Invalid hours per stage."], ["Parâmetros de Entrada", "Input Parameters"], ["Prescrição por Etapa", "Prescription per Stage"], ["Prescrição atualizada.", "Prescription updated."], ["Concentração desejada", "Desired concentration"], ["Volume total da etapa", "Total volume per stage"], ["Velocidade de infusão", "Infusion rate"], ["Osmolaridade estimada", "Estimated osmolarity"], ["0% (Água destilada)", "0% (Distilled water)"], ["Aguardando cálculo.", "Waiting for calculation."], ["Cálculo atualizado.", "Calculation updated."], ["Taxa hídrica total", "Total fluid rate"], ["Potássio (KCl 10%)", "Potassium (KCl 10%)"], ["TIG muito elevada:", "Very high glucose infusion rate:"], ["Erro de validação", "Validation error"], ["Volume do 1º soro", "Volume of 1st solution"], ["Volume do 2º soro", "Volume of 2nd solution"], ["KCl 10% por etapa", "KCl 10% per stage"], ["Copiar", "Copy"], ["Gerar", "Generate"], ["Desenvolvido por", "Developed by"], ["ALERTAS CLÍNICOS", "CLINICAL ALERTS"], [", equivalente a ", ", equivalent to "], ["Peso de cálculo", "Calculation weight"], ["Tempo por etapa", "Time per stage"], ["Gluconato de Ca", "Calcium gluconate"], ["NaCl por etapa", "NaCl per stage"], ["Volume nas 24h", "24-hour volume"], ["Água destilada", "Distilled water"], ["Volume Total =", "Total Volume ="], ["Prescrição", "Prescription"], ["Taxa hídrica", "Fluid rate"], ["Sódio (NaCl)", "Sodium (NaCl)"], ["Limpar Dados", "Clear Data"], ["Limpar dados", "Clear data"], ["Texto limpo.", "Text cleared."], ["etapas/dia ·", "stages/day ·"], ["mg/kg/minuto", "mg/kg/minute"], ["mL por etapa", "mL per stage"], ["TIG elevada:", "High glucose infusion rate:"], ["Referências", "References"], ["h por etapa", "h per stage"], ["etapas/dia", "stages/day"], ["Infundir a", "Infuse at"], ["mL/hora de", "mL/hour over"], ["% glicose", "% dextrose"], ["✓ Copiado", "✓ Copied"], [" mL para ", " mL to "], ["Calcular", "Calculate"], ["ml/hora", "mL/hour"], ["Idioma", "Language"], ["Limpar prescrição", "Clear prescription"], ["Limpar", "Clear"], ["horas", "hours"], ["S.G. ", "Dextrose "]];
-  const replacements = new Map(PAIRS);
-  const pattern = new RegExp(PAIRS.map(p=>p[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),'g');
-  let language='pt-BR';
-  const textOrigins = new WeakMap();
-  const attrOrigins = new WeakMap();
-  let lastPrescriptionPT='', lastPrescriptionEN='', lastAutoDisplay='';
-  const prescription = document.getElementById('prescricaoEtapaTexto');
-  function translate(value) {
-    const source=String(value==null?'':value);
-    if(language!=='en-US')return source;
-    return source.replace(pattern,m=>replacements.get(m)||m);
-  }
-  function translateSource(source){return String(source).replace(pattern,m=>replacements.get(m)||m);}
-  function presentPrescription(source){
-    lastPrescriptionPT=source;
-    lastPrescriptionEN=translateSource(source);
-    lastAutoDisplay=language==='en-US'?lastPrescriptionEN:lastPrescriptionPT;
-    return lastAutoDisplay;
-  }
-  function walk(root) {
-    if (!root || !root.isConnected) return;
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-    const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
-    texts.forEach(node=>{
-      const parent=node.parentElement;
-      if(!parent || parent.closest('script,style'))return;
-      const existing=textOrigins.get(node);
-      if(!existing || node.nodeValue!==existing.rendered){
-        textOrigins.set(node,{source:node.nodeValue,rendered:node.nodeValue});
-      }
-      const origin=textOrigins.get(node);
-      const next=language==='en-US'?translateSource(origin.source):origin.source;
-      origin.rendered=next;
-      if(node.nodeValue!==next)node.nodeValue=next;
-    });
-    const nodes = root.nodeType===1?[root,...root.querySelectorAll('*')]:[];
-    nodes.forEach(el=>{
-      if(el.matches('script,style'))return;
-      for(const key of ['title','placeholder','aria-label']){
-        if(!el.hasAttribute(key))continue;
-        let data=attrOrigins.get(el)||{};const current=el.getAttribute(key);
-        if(!data[key] || current!==data[key].rendered)data[key]={source:current,rendered:current};
-        const next=language==='en-US'?translateSource(data[key].source):data[key].source;
-        data[key].rendered=next;
-        attrOrigins.set(el,data);
-        if(current!==next)el.setAttribute(key,next);
-      }
-    });
-  }
-  function setLanguage(lang){
-    if(lang!=='pt-BR' && lang!=='en-US')return;
-    language=lang;
-    document.documentElement.lang=lang;
-    document.getElementById('hvneoLanguageSelect').value=lang;
-    walk(document.body);
-    if(prescription && prescription.value===lastAutoDisplay){
-      const next=lang==='en-US'?lastPrescriptionEN:lastPrescriptionPT;
-      prescription.value=next;lastAutoDisplay=next;window.hvneoFitPrescription?.();
-    }
-  }
-  window.HvNeoLanguage={get lang(){return language},translate,presentPrescription,setLanguage};
-  const selection=document.getElementById('hvneoLanguageSelect');
-  selection.addEventListener('change',()=>setLanguage(selection.value));
-  const observer=new MutationObserver(records=>{
-    if(!records.some(r=>r.target && r.target.isConnected))return;
-    walk(document.body);
-  });
-  document.addEventListener('DOMContentLoaded',()=>{
-    walk(document.body);
-    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','aria-label']});
-  });
 })();
 </script>
 <script id="hvneo-visual-navigation">
@@ -4389,6 +4564,16 @@ document.querySelectorAll('.hvneo-up-arrow').forEach(function(button){
       window.alert(window.HvNeoAndroidI18n.t("dynamic_browser_close"));
     }
   });
+})();
+</script>
+<script id="hvneo-visible-language-picker">
+(function(){
+  'use strict';
+  var buttons=document.querySelectorAll('[data-hvneo-language]');
+  function sync(){buttons.forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.hvneoLanguage===window.HvNeoAndroidI18n.lang));});}
+  buttons.forEach(function(button){button.addEventListener('click',function(){window.HvNeoAndroidI18n.setLanguage(button.dataset.hvneoLanguage);});});
+  window.addEventListener('hvneo-native-resources-updated',sync);
+  sync();
 })();
 </script>
 </body>
