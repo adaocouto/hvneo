@@ -1,8 +1,8 @@
 <!-- NomeDoApp = "Hidratação Venosa Neonatal" -->
-<!-- VersionName = "1.15.12.24" -->
-<!-- VersionCode = "263580906" -->
-<!-- AndroidVersionName = "1.15.11.26" -->
-<!-- AndroidVersionCode = "263301326"; Timestamp = "2026-11-08T00:33:50-03:00" -->
+<!-- VersionName = "1.15.12.25" -->
+<!-- VersionCode = "263591905" -->
+<!-- AndroidVersionName = "1.15.12.25" -->
+<!-- AndroidVersionCode = "263591905"; Timestamp = "2026-12-25T19:05:38-03:00" -->
 <!DOCTYPE html>
 
 <html lang="pt-BR">
@@ -1481,7 +1481,37 @@ Clique para ver detalhes.</span></button>
 </details>
 <a class="legal-disclaimer legal-policy-row" href="https://adaocouto.github.io/pp/" id="privacyPolicyLink" rel="noopener noreferrer"><span><span data-hvneo-l10n="static_093">Política de Privacidade</span></span><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"></path></svg></a>
 <a class="legal-disclaimer legal-policy-row" href="https://adaocouto.github.io/ts/" id="termsPolicyLink" rel="noopener noreferrer"><span><span data-hvneo-l10n="static_094">Termos de Serviço</span></span><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"></path></svg></a>
-<div class="hvneo-footer-row"><div class="signature-block"><strong><span data-hvneo-l10n="static_095">Desenvolvido por Adão L. L. Couto</span></strong><br/><span class="version-name">1.15.12.24</span></div><button aria-label="Voltar ao início" class="hvneo-up-arrow" data-hvneo-l10n-aria-label="attribute_011" data-hvneo-l10n-title="attribute_010" title="Voltar ao início" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div></div>
+<div class="hvneo-footer-row"><div class="signature-block"><strong><span data-hvneo-l10n="static_095">Desenvolvido por Adão L. L. Couto</span></strong><br/><span class="version-name">1.15.12.25</span></div><button aria-label="Voltar ao início" class="hvneo-up-arrow" data-hvneo-l10n-aria-label="attribute_011" data-hvneo-l10n-title="attribute_010" title="Voltar ao início" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div></div>
+<script id="hvneo-viewport-events">
+(function(){
+  const phone=/iPhone|iPod/i.test(navigator.userAgent);
+  window.HvNeoPhoneTouch=phone;
+  if(!phone)return;
+  const vv=window.visualViewport, vk=navigator.virtualKeyboard;
+  const shape=()=>[innerWidth,vv?.width,vv?.scale,screen.orientation?.angle,window.orientation].join("/");
+  const height=()=>vv?.height||innerHeight;
+  const editing=()=>document.activeElement?.matches('input:not([readonly]):not([disabled]),textarea:not([readonly]):not([disabled]),select,[contenteditable="true"]');
+  let last=shape(),base=height(),open=false,frame=0,forced=false;
+  function resize(e){
+    forced=forced||e.type==='orientationchange'||e.type==='geometrychange';
+    if(frame)return;
+    frame=requestAnimationFrame(()=>{
+      frame=0;
+      const next=shape(),changed=next!==last,focused=editing(),h=height();
+      if(changed||(!focused&&!open))base=h;
+      const keyboard=!!vk?.boundingRect?.height||!!(focused&&base-h>=100);
+      const needed=changed||forced||keyboard||open;
+      last=next;forced=false;open=keyboard;
+      if(!focused)base=h;
+      if(needed)window.dispatchEvent(new Event('hvneo:geometry'));
+    });
+  }
+  for(const target of [window,vv])target?.addEventListener('resize',resize,{passive:true});
+  vv?.addEventListener('scroll',resize,{passive:true});
+  window.addEventListener('orientationchange',resize,{passive:true});
+  vk?.addEventListener('geometrychange',resize);
+})();
+</script>
 <script id="hvneo-prescription-autoheight">
 (function () {
   'use strict';
@@ -1494,7 +1524,7 @@ Clique para ver detalhes.</span></button>
   }
   window.hvneoFitPrescription = fit;
   field.addEventListener('input', fit);
-  window.addEventListener('resize', fit);
+  window.addEventListener(window.HvNeoPhoneTouch?'hvneo:geometry':'resize', fit);
   new MutationObserver(fit).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
   var section = document.getElementById('secaoMistura');
   if (section) section.addEventListener('toggle', function () { requestAnimationFrame(fit); });
@@ -3949,7 +3979,7 @@ Clique para ver detalhes.</span></button>
     const origin=rdOrigin;rdOrigin=null;
     if(rd.open)rd.close();
     rdBody.textContent="";
-    if(restore&&origin&&!origin.hidden){origin.focus({preventScroll:true});window.scrollTo(0,rdY);}
+    if(restore&&origin&&!origin.hidden){origin.focus({preventScroll:true});if(!window.HvNeoPhoneTouch||window.scrollY!==rdY)window.scrollTo(0,rdY);}
   }
   // E10 compares actual component volumes with the unrounded operands.
   // Extra digits used solely to retain typed volumes do not imply an error.
@@ -4080,7 +4110,7 @@ Clique para ver detalhes.</span></button>
       refreshResultStatus();
       if(el.hidden||!state)return;
       document.dispatchEvent(new Event("hvneo:explicit-navigation"));
-      rdOrigin=el;rdY=window.scrollY;drawRounding(i===1);rd.showModal();window.scrollTo(0,rdY);
+      rdOrigin=el;rdY=window.scrollY;drawRounding(i===1);rd.showModal();if(!window.HvNeoPhoneTouch||window.scrollY!==rdY)window.scrollTo(0,rdY);
       document.getElementById("roundingClose").focus({preventScroll:true});
       rdBody.scrollTop=0;
     }));
@@ -4250,7 +4280,8 @@ Clique para ver detalhes.</span></button>
       if(!focusStillValid(a)){fieldScrollFrame=null;return;}
       if(started===null)started=now;
       var progress=duration?Math.min(1,(now-started)/duration):1;
-      window.scrollTo({top:initial+((input?destination:target())-initial)*(1-Math.pow(1-progress,3)),behavior:'instant'});
+      const y=initial+((input?destination:target())-initial)*(1-Math.pow(1-progress,3));
+      if(!window.HvNeoPhoneTouch||window.scrollY!==y)window.scrollTo({top:y,behavior:'instant'});
       fieldScrollFrame=progress<1?window.requestAnimationFrame(frame):null;
     }
     fieldScrollFrame=window.requestAnimationFrame(frame);
@@ -4298,6 +4329,17 @@ Clique para ver detalhes.</span></button>
     if(focusAlignment && focusAlignment.element===event.target)cancelFieldNavigation();
   });
   var repeatedFocusPointer=null;
+  if(window.HvNeoPhoneTouch){
+    document.addEventListener('touchstart',e=>{
+      const t=e.touches[0];
+      repeatedFocusPointer=e.touches.length===1&&isAlignmentInput(e.target)&&document.activeElement===e.target?{element:e.target,x:t.clientX,y:t.clientY}:null;
+    },{capture:true,passive:true});
+    document.addEventListener('touchmove',e=>{
+      const t=e.touches[0],p=repeatedFocusPointer;
+      if(p&&(!t||Math.hypot(t.clientX-p.x,t.clientY-p.y)>8))repeatedFocusPointer=null;
+    },{passive:true});
+    document.addEventListener('touchcancel',()=>{repeatedFocusPointer=null;cancelFieldNavigation();},{passive:true});
+  }else{
   document.addEventListener('pointerdown',function(event){
     repeatedFocusPointer=isAlignmentInput(event.target)&&document.activeElement===event.target?{element:event.target,x:event.clientX,y:event.clientY}:null;
     cancelFieldNavigation();
@@ -4306,6 +4348,7 @@ Clique para ver detalhes.</span></button>
     if(repeatedFocusPointer && Math.hypot(event.clientX-repeatedFocusPointer.x,event.clientY-repeatedFocusPointer.y)>8)repeatedFocusPointer=null;
   },{passive:true});
   document.addEventListener('pointercancel',function(){repeatedFocusPointer=null;cancelFieldNavigation();});
+  }
   document.addEventListener('click',function(event){
     if(repeatedFocusPointer && repeatedFocusPointer.element===event.target && document.activeElement===event.target)scrollFieldToUsefulCenter(event.target);
     repeatedFocusPointer=null;
@@ -4315,10 +4358,10 @@ Clique para ver detalhes.</span></button>
   window.addEventListener('wheel', cancelFieldNavigation, {passive:true});
   window.addEventListener('touchstart', cancelFieldNavigation, {passive:true});
   window.addEventListener('touchmove', cancelFieldNavigation, {passive:true});
-  window.addEventListener('resize',observeFocusGeometry,{passive:true});
-  window.visualViewport?.addEventListener('resize',observeFocusGeometry,{passive:true});
-  window.visualViewport?.addEventListener('scroll',observeFocusGeometry,{passive:true});
-  navigator.virtualKeyboard?.addEventListener('geometrychange',observeFocusGeometry);
+  window.addEventListener(window.HvNeoPhoneTouch?'hvneo:geometry':'resize',observeFocusGeometry,{passive:true});
+  if(!window.HvNeoPhoneTouch)window.visualViewport?.addEventListener('resize',observeFocusGeometry,{passive:true});
+  if(!window.HvNeoPhoneTouch)window.visualViewport?.addEventListener('scroll',observeFocusGeometry,{passive:true});
+  if(!window.HvNeoPhoneTouch)navigator.virtualKeyboard?.addEventListener('geometrychange',observeFocusGeometry);
   window.addEventListener('keydown',function(event){
     if(['PageUp','PageDown','Home','End'].indexOf(event.key)>=0)cancelFieldNavigation();
   });
@@ -6740,7 +6783,7 @@ Clique para ver detalhes.</span></button>
   function updateFit(){
     notice.toggleAttribute('data-fits', notice.scrollHeight <= notice.clientHeight);
   }
-  window.addEventListener('resize', updateFit);
+  window.addEventListener(window.HvNeoPhoneTouch?'hvneo:geometry':'resize', updateFit);
   new MutationObserver(updateFit).observe(notice, {
     childList: true, subtree: true, attributes: true, attributeFilter: ['class']
   });
@@ -6830,8 +6873,8 @@ function viewport(){var v=window.visualViewport;return {height:v?v.height:innerH
 function sameView(a,b){return !!a&&Math.abs(a.width-b.width)<=2&&a.scale===b.scale;}
 function observeKeyboard(){if(!editor(document.activeElement)){keyboardView=null;return;}var v=viewport();if(sameView(keyboardView,v))v.height=Math.max(v.height,keyboardView.height);keyboardView=v;}
 document.addEventListener('focusin',observeKeyboard,true);
-window.visualViewport?.addEventListener('resize',observeKeyboard,{passive:true});
-window.addEventListener('resize',observeKeyboard,{passive:true});
+if(!window.HvNeoPhoneTouch)window.visualViewport?.addEventListener('resize',observeKeyboard,{passive:true});
+window.addEventListener(window.HvNeoPhoneTouch?'hvneo:geometry':'resize',observeKeyboard,{passive:true});
 if(editor(document.activeElement))observeKeyboard();
 function keyboardOpen(){if(!editor(document.activeElement))return false;if(navigator.virtualKeyboard?.boundingRect?.height>0)return true;var v=viewport();return sameView(keyboardView,v)&&keyboardView.height-v.height>=100;}
 function limit(owner,axis){return Math.max(0,axis==='x'?owner.scrollWidth-owner.clientWidth:owner.scrollHeight-owner.clientHeight);}
@@ -6842,7 +6885,7 @@ function inGestureEdge(x){
  return x<=left||x>=innerWidth-right;
 }
 function pos(g){return g.axis==='x'?g.owner.scrollLeft:g.owner.scrollTop;}
-function move(g){g.owner.scrollTo(g.axis==='x'?{left:g.position,behavior:'instant'}:{top:g.position,behavior:'instant'});}
+function move(g){if(window.HvNeoPhoneTouch&&pos(g)===g.position)return;g.owner.scrollTo(g.axis==='x'?{left:g.position,behavior:'instant'}:{top:g.position,behavior:'instant'});}
 function scrollOwner(el,axis,boundary){
  var root=document.scrollingElement;
  for(var n=el;n&&n!==root;n=n.parentElement){
@@ -6881,12 +6924,22 @@ function schedule(g){
 function markHorizontal(){
  document.querySelectorAll('body *').forEach(function(el){
   if(el.matches('input,textarea,select,[contenteditable]')||el.querySelector('input,textarea,select,[contenteditable]'))return;
-  if(/^(auto|scroll|overlay)$/.test(getComputedStyle(el).overflowX)&&limit(el,'x')>0)
-   el.classList.add('hvneo-horizontal-gesture-surface');
+  const wide=/^(auto|scroll|overlay)$/.test(getComputedStyle(el).overflowX)&&limit(el,'x')>0;
+  if(wide)el.classList.add('hvneo-horizontal-gesture-surface');
+  else if(window.HvNeoPhoneTouch&&el.getClientRects().length)el.classList.remove('hvneo-horizontal-gesture-surface');
  });
 }
-markHorizontal();window.addEventListener('resize',markHorizontal,{passive:true});
+markHorizontal();window.addEventListener(window.HvNeoPhoneTouch?'hvneo:geometry':'resize',markHorizontal,{passive:true});
 window.addEventListener('hvneo-native-resources-updated',markHorizontal);
+if(window.HvNeoPhoneTouch){
+ let pending=0;
+ function contentChanged(){
+  if(!pending)pending=requestAnimationFrame(()=>{pending=0;markHorizontal();});
+ }
+ new MutationObserver(contentChanged).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','hidden']});
+ document.addEventListener('load',contentChanged,true);
+ document.fonts?.addEventListener('loadingdone',contentChanged);
+}
 document.addEventListener('touchstart',function(e){
  stopHorizontal();suppressUntil=0;if(e.touches.length!==1||!(e.target instanceof Element)||keyboardOpen()||selectedText())return;
  if(e.target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
@@ -6911,7 +6964,7 @@ document.addEventListener('touchmove',function(e){
   e.preventDefault();g.recognized=true;
   var d=horizontal?dx:-dy;g.direction=d>0?1:-1;
   g.lastApplied=g.extreme=horizontal?g.x:-g.y;
-  cancelAlignment();var focused=document.activeElement;if(editor(focused))focused.blur();cancelAlignment();
+  cancelAlignment();var focused=document.activeElement;if(editor(focused))focused.blur();if(!window.HvNeoPhoneTouch)cancelAlignment();
   g.owner.classList.add('hvneo-help-gesture-active');g.position=pos(g);
  }else{if(!e.cancelable){stopHorizontal();return;}e.preventDefault();}
  if(!valid(g)){stopHorizontal();return;}
@@ -6949,9 +7002,9 @@ function observeKeyboard(field,related){if(!editor(field)){keyboardObservation=n
 function keyboardOpen(){if(!editor(document.activeElement))return false;if(navigator.virtualKeyboard?.boundingRect?.height>0)return true;const v=view();return same(keyboardObservation,v)&&keyboardObservation.height-v.height>=100;}
 document.addEventListener('focus',e=>{if(editor(e.target))observeKeyboard(e.target,e.relatedTarget);},true);
 function stop(){if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;gesture?.owner?.classList.remove('hvneo-help-gesture-active');gesture=null;}
-function onResize(){observeKeyboard(document.activeElement);if(gesture&&(keyboardOpen()||!ownerStillValid(gesture)))stop();}
-visualViewport?.addEventListener('resize',onResize,{passive:true});window.addEventListener('resize',onResize,{passive:true});
-function cancelNavigation(){document.dispatchEvent(new Event('hvneo:help-navigation'));window.scrollTo({top:window.scrollY,left:window.scrollX,behavior:'instant'});}
+function onResize(){if(window.HvNeoPhoneTouch){stop();stopHorizontal();}observeKeyboard(document.activeElement);if(gesture&&(keyboardOpen()||!ownerStillValid(gesture)))stop();}
+if(!window.HvNeoPhoneTouch)visualViewport?.addEventListener('resize',onResize,{passive:true});window.addEventListener(window.HvNeoPhoneTouch?'hvneo:geometry':'resize',onResize,{passive:true});
+function cancelNavigation(){document.dispatchEvent(new Event('hvneo:help-navigation'));if(!window.HvNeoPhoneTouch)window.scrollTo({top:window.scrollY,left:window.scrollX,behavior:'instant'});}
 // E13 — um proprietário, deslocamento temporal contínuo, sem âncoras por linha.
 const protectedSurface='input,textarea,select,[contenteditable]:not([contenteditable="false"]),.table-wrap,[data-independent-horizontal-scroll],.hvneo-horizontal-gesture-surface';
 function scrollOwner(target){
@@ -6975,7 +7028,7 @@ function gestureStep(g,elapsed){
  if(Math.abs(actual-g.position)>EPS)g.position=actual;
  const limit=scrollLimit(g.owner),speed=matchMedia('(prefers-reduced-motion: reduce)').matches?gestureReducedSpeed:gestureSpeed;
  g.position=Math.max(0,Math.min(limit,g.position+g.direction*speed*elapsed/1000));
- g.owner.scrollTo({top:g.position,behavior:'instant'});
+ if(!window.HvNeoPhoneTouch||g.owner.scrollTop!==g.position)g.owner.scrollTo({top:g.position,behavior:'instant'});
  return g.direction>0?g.position<limit:g.position>0;
 }
 function scheduleGesture(g){
@@ -7003,7 +7056,7 @@ function finishContact(g){
   const distance=speed*dt/1000*Math.max(0,1-(elapsed+dt/2)/duration);
   elapsed+=dt;
   g.position=Math.max(0,Math.min(limit,g.position+g.direction*distance));
-  g.owner.scrollTo({top:g.position,behavior:'instant'});
+  if(!window.HvNeoPhoneTouch||g.owner.scrollTop!==g.position)g.owner.scrollTo({top:g.position,behavior:'instant'});
   if(elapsed>=duration||(g.direction>0?g.position>=limit:g.position<=0)){stop();return;}
   gestureFrame=requestAnimationFrame(frame);
  }
@@ -7039,7 +7092,7 @@ function handleMotion(g,x,y,event){
   const selection=window.getSelection();if(selection&&!selection.isCollapsed&&selection.containsNode(g.origin,true)){stop();return;}
   if(!event.cancelable){stop();return;}
   event.preventDefault();g.recognized=true;g.direction=dy<0?1:-1;suppress=true;
-  cancelNavigation();const focused=document.activeElement;if(editor(focused))focused.blur();cancelNavigation();
+  cancelNavigation();const focused=document.activeElement;if(editor(focused))focused.blur();if(!window.HvNeoPhoneTouch)cancelNavigation();
   g.owner.classList.add('hvneo-help-gesture-active');g.position=g.owner.scrollTop;
  }else{
   if(!event.cancelable){stop();return;}event.preventDefault();
@@ -7061,14 +7114,16 @@ function handleMotion(g,x,y,event){
  const delta=g.lastAppliedY-y;g.lastAppliedY=g.extremeY=y;
  if(Math.abs(g.owner.scrollTop-g.position)>EPS)g.position=g.owner.scrollTop;
  g.position=Math.max(0,Math.min(scrollLimit(g.owner),g.position+delta));
- g.owner.scrollTo({top:g.position,behavior:'instant'});scheduleGesture(g);
+ if(!window.HvNeoPhoneTouch||g.owner.scrollTop!==g.position)g.owner.scrollTo({top:g.position,behavior:'instant'});scheduleGesture(g);
 }
 // Pointermove antecipa o limiar de touchmove também nos espaços livres.
 // A sessão nasce exclusivamente de toque elegível; ambos os eventos
 // alimentam a mesma máquina sem duplicar deslocamento nem frames.
+if(!window.HvNeoPhoneTouch){
 window.addEventListener('pointermove',e=>{const g=gesture;if(g&&e.pointerType==='touch'&&e.isPrimary&&e.cancelable)handleMotion(g,e.clientX,e.clientY,e);},{capture:true,passive:false});
 document.addEventListener('pointercancel',e=>{if(e.pointerType==='touch'&&e.isPrimary)stop();},{passive:true});
 document.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&e.isPrimary&&gesture?.recognized)finishContact(gesture);},{passive:true});
+}
 window.addEventListener('touchmove',e=>{
  const g=gesture;if(!g)return;
  if(e.touches.length!==1||!ownerStillValid(g)||keyboardOpen()){stop();return;}
@@ -7096,7 +7151,7 @@ function stop(){stopHorizontal();stopVertical();}
 function helpFocus(target){if(target&&target.isConnected&&target.getClientRects().length)target.focus({preventScroll:true});}
 function showView(topic,scroll,focus){stop();cancelAlignment();activeTopic=topic;article.hidden=topic===null;index.hidden=topic!==null;
  article.querySelectorAll('[data-help-article]').forEach(el=>el.hidden=el.dataset.helpArticle!==topic);
- area.scrollTop=scroll||0;
+ if(!window.HvNeoPhoneTouch||area.scrollTop!==(scroll||0))area.scrollTop=scroll||0;
  if(focus)helpFocus(focus);else if(topic!==null){var h=article.querySelector('[data-help-article]:not([hidden]) h3');if(h){h.tabIndex=-1;helpFocus(h);}}
 }
 // Keep the focused reference visible after a viewport change, but never override manual navigation.
@@ -7123,8 +7178,8 @@ function resizeReference(){
  }
  refResizeFrame=requestAnimationFrame(sample);
 }
-window.addEventListener('resize',resizeReference,{passive:true});
-window.visualViewport?.addEventListener('resize',resizeReference,{passive:true});
+window.addEventListener(window.HvNeoPhoneTouch?'hvneo:geometry':'resize',resizeReference,{passive:true});
+if(!window.HvNeoPhoneTouch)window.visualViewport?.addEventListener('resize',resizeReference,{passive:true});
 for(var ev of ['pointerdown','touchstart','wheel','keydown','focusin','hvneo:help-navigation','hvneo:explicit-navigation'])document.addEventListener(ev,cancelReferenceResize,{capture:true,passive:true});
 function topicFor(a){if(!a)return null;var t=a.dataset.helpTopic||(/^#hvneoHelpTopic(.+)$/.exec(a.getAttribute('href')||'')||[])[1];return t&&Array.from(article.querySelectorAll('[data-help-article]')).some(el=>el.dataset.helpArticle===t)?t:null;}
 function openTopic(a){var topic=topicFor(a);if(!topic)return false;
@@ -7151,7 +7206,7 @@ document.addEventListener("hvneo-rounding-help",function(e){
   modal.scrollIntoView({block:"start",behavior:"instant"});
 });
 function closeHelp(){var target=externalOrigin||summary, suspended=modal._suspendedField,selection=modal._suspendedSelection;modal.open=false;helpStack=[];externalOrigin=null;showView(null,0,null);helpFocus(suspended||target);
-if(roundingReturn){window.scrollTo(0,roundingReturn.y);roundingReturn=null;}
+if(roundingReturn){if(!window.HvNeoPhoneTouch||window.scrollY!==roundingReturn.y)window.scrollTo(0,roundingReturn.y);roundingReturn=null;}
 if(suspended&&selection&&selection[0]!==null)try{suspended.setSelectionRange(...selection);}catch(ignore){}modal._suspendedField=null;modal._suspendedSelection=null;return true;}
 function close(){if(!modal.open)return false;stop();cancelAlignment();if(helpStack.length){var previous=helpStack.pop();showView(previous.topic,previous.scroll,previous.focus);return true;}if(activeTopic!==null&&!externalOrigin){toIndex();return true;}return closeHelp();}
 closeButton.addEventListener('click',close);
